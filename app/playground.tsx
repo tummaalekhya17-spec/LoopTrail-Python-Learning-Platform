@@ -1,0 +1,15 @@
+"use client";
+import {useEffect,useRef,useState} from "react";
+import CodeEditor from "./code-editor";
+import IntelligentDebugger from "./intelligent-debugger";
+import type {DebugResult} from "./debugger-engine";
+import PythonVisualizer from "./python-visualizer";
+import TutorPanel from "./tutor-panel";
+export default function Playground({accountId}:{accountId:string}){
+ const k="lt-playground:"+accountId,[code,setCode]=useState(""),[input,setInput]=useState(""),[output,setOutput]=useState(""),[busy,setBusy]=useState(false),[error,setError]=useState(""),[result,setResult]=useState<DebugResult|null>(null),[loaded,setLoaded]=useState(false);const w=useRef<Worker|null>(null),timer=useRef<ReturnType<typeof setTimeout>|null>(null);
+ useEffect(()=>{try{const d=JSON.parse(localStorage.getItem(k)||"{}");setCode(d.code??"total = 0\nfor i in range(1, 6):\n    total += i\nprint(total)");setInput(d.input??"")}catch{}setLoaded(true);return()=>{w.current?.terminate();if(timer.current)clearTimeout(timer.current)}},[k]);
+ useEffect(()=>{if(loaded)try{localStorage.setItem(k,JSON.stringify({code,input}))}catch{}},[code,input,loaded,k]);
+ function run(){if(busy||!code.trim())return;setBusy(true);setError("");setOutput("");setResult(null);const worker=new Worker("/concept-runner.js");w.current=worker;let done=false;function finish(r:any){if(done)return;done=true;if(timer.current)clearTimeout(timer.current);worker.terminate();setBusy(false);setOutput(r.output||"");setResult(r.error?{ok:false,message:"Python runtime unavailable.",output:""}:r);if(!r.ok)setError(r.message||"Unable to run Python.")}
+ timer.current=setTimeout(()=>finish({ok:false,message:"Python took too long. Check your loop."}),40000);worker.onerror=()=>finish({ok:false,message:"Python runtime unavailable."});worker.onmessage=e=>finish(e.data);worker.postMessage({code,input:input?input.split("\n"):[],expected:null,part:30,level:29,require:[]})}
+ return <section><h2>Python playground</h2><p className="student-muted">Run supported Python code freely with custom input. Files, network access and external packages are restricted in this browser environment.</p><div className="studio-workspace"><div className="test-workspace"><div className="student-card"><h3>Input (one value per line)</h3><textarea className="playground-input" value={input} onChange={e=>{setInput(e.target.value);setResult(null);setError("");setOutput("")}} rows={2}/></div><div className="student-card test-editor"><h2>main.py</h2><CodeEditor code={code} onChange={value=>{setCode(value);setResult(null);setError("");setOutput("")}} disabled={busy} onRun={run}/><button className="student-button" disabled={busy||!code.trim()} onClick={run}>{busy?"Running…":"Run code"}</button><PythonVisualizer code={code} input={input?input.split("\n"):[]} disabled={busy}/><div className="test-console"><strong>Output</strong><pre>{output||"(No output yet)"}</pre>{error&&<p role="alert">{error}</p>}</div><IntelligentDebugger code={code} result={result}/></div></div><TutorPanel context={{topic:"Python playground",code,output}}/></div></section>
+}

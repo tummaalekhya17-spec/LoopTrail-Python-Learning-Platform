@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {reviewSchedule,positions,learnedTopics,mixedQuestions,eventStats,topicAnalytics,mergeEvents,type PracticeEvent} from "../app/review-model";
+import {lessons} from "../app/concepts";
+import {startMock} from "../app/placement/model";
+import {progressiveHint} from "../app/smart-tutor";
+const id=positions.keys().next().value!,day=86400000,now=Date.now()-30*day;
+const event=(n:number,ok:boolean,delta:number):PracticeEvent=>({id:"id"+n,questionId:id,time:now+delta*day,ok,code:"",output:"",error:"",category:ok?"Correct":"Syntax"});
+const e=event(1,false,0),early=event(2,true,0.5),first=event(3,true,1),second=event(4,true,4),third=event(5,true,11);
+assert.equal(reviewSchedule([e])[0].due,now+day);assert.equal(reviewSchedule([e,early])[0].stage,0);assert.equal(reviewSchedule([e,first])[0].due,now+4*day);assert.equal(reviewSchedule([e,first,second])[0].due,now+11*day);assert.equal(reviewSchedule([e,first,second,third]).length,0);assert.equal(reviewSchedule([e,first,event(6,false,2)])[0].stage,0);console.log("PASS 1/3/7-day review, early retry, completion and reset");
+assert.equal(mergeEvents([e],[e]).length,1);assert.equal(eventStats([e,first])[id].correct,1);assert.equal(topicAnalytics([e,first],{}).attempts,2);console.log("PASS deduplication and real analytics");
+assert.equal(learnedTopics(null).length,0);const states=Object.fromEntries(lessons.filter(l=>l.part<=2).map(l=>[l.id,{completed:true,started:true,draft:""}]));const progress={active:0,states,revision:0};assert(learnedTopics(progress).every(t=>t.part<=2));assert(mixedQuestions(progress,{}).length>=2);console.log("PASS mixed practice prerequisite selection");
+const session=startMock("python",0,now);assert.equal(session.ids.length,3);assert.equal(new Set(session.ids).size,3);assert.equal(session.deadline-now,30*60000);console.log("PASS interview session");
+assert(!progressiveHint({topic:"print",lessonId:"print",solution:"SECRET"},1,"en-IN").includes("SECRET"));assert(!progressiveHint({topic:"print",lessonId:"print",solution:"SECRET"},3,"en-IN").includes("SECRET"));console.log("PASS progressive hints withhold reference solution");

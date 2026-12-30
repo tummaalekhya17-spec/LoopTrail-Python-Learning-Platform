@@ -1,0 +1,31 @@
+import "./globals.css";
+import "./cinematic.css";
+import "./landing.css";
+import "./account/account.css";
+import "./studio.css";
+import "./student-shell.css";
+import "./dashboard/dashboard.css";
+import "./learn/lesson.css";
+import "./practice/practice.css";
+import "./quiz/quiz.css";
+import "./onboarding/onboarding.css";
+import "./polish.css";
+import "./theme-colors.css";
+import "./learning-clarity.css";
+import "./audit-ui.css";
+import "./visualizer.css";
+import "./adaptive-debug.css";
+import "./placement/placement.css";
+import "./dsa/dsa.css";
+import "./product-refinement.css";
+import "./study-refinement.css";
+import ExperienceEffects from "./experience-effects";
+import CursorLight from "./cursor-light";
+export const metadata = {
+ title:"LoopTrail · Master Python, master the logic",
+ description:"Continue your Python learning path, one question at a time.",
+ icons:{icon:"/favicon.svg"}
+};
+export default function RootLayout({children}:{children:React.ReactNode}){
+ return <html lang="en"><body>{children}<CursorLight/><ExperienceEffects/></body></html>
+}

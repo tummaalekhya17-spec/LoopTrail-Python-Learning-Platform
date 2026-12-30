@@ -1,0 +1,52 @@
+.lt-debug-panel{margin-top:15px;background:#192536;border:1px solid #8a6557;border-radius:12px;color:#e9f2fc;overflow:hidden}
+.lt-debug-panel summary{display:flex;align-items:center;gap:9px;cursor:pointer;padding:12px 14px;background:#302b34;font-size:15px}
+.lt-debug-panel summary svg{color:#ffc7a9}
+.lt-debug-panel summary span{margin-left:auto;color:#ffcfb7;font-size:13px}
+.lt-debug-content{padding:14px;display:grid;gap:12px}
+.lt-debug-content h3{margin:0;color:#ffd3bf;font-size:17px}
+.lt-debug-content p{margin:0;line-height:1.55;font-size:15px;color:#e0e9f4}
+.lt-debug-lines{background:#0c1725;border-radius:8px;overflow:auto;padding:5px 0}
+.lt-debug-lines div{display:flex;gap:12px;padding:7px 12px;width:max-content;min-width:100%;white-space:pre;border-left:3px solid transparent;font:14px/1.4 monospace}
+.lt-debug-lines span{color:#a5b7cc}.lt-debug-lines .fault{background:#4e2c2e;border-color:#f5a9a0;color:#ffd3c5}
+.lt-debug-diff>strong{display:block;font-size:14px;margin-bottom:8px}
+.lt-debug-diff>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lt-debug-diff section{min-width:0;border:1px solid #3d6b65;padding:9px;border-radius:8px;background:#122d2e}
+.lt-debug-diff section+section{border-color:#87574e;background:#39292d}
+.lt-debug-diff span{font-size:13px;color:#c5d5e6}.lt-debug-diff pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:6px 0 0;color:#f1f7fe}
+.lt-debug-hint{display:flex;align-items:flex-start;gap:9px;border-radius:8px;background:#20384a;padding:11px;color:#97e4e7}.lt-debug-hint svg{flex-shrink:0;margin-top:2px}.lt-debug-hint p{margin-top:5px}
+.lt-debug-content small,.lt-adaptive-panel>small{display:block;color:#b9c8db;font-size:13px;line-height:1.45}
+.lt-debug-content>a{justify-self:start}
+.lt-adaptive-panel{padding:18px;border:1px solid #436278;background:#172536;border-radius:14px;margin:15px 0 22px}
+.lt-adaptive-panel .lt-adaptive-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.lt-adaptive-panel h2{display:flex;align-items:center;gap:9px;margin:0 0 6px;color:#d9f4f7;font-size:20px}
+.lt-adaptive-panel p{color:#c0cee0;margin:0;line-height:1.5;font-size:15px}
+.lt-adaptive-panel .lt-adaptive-heading>span{font-size:13px;color:#b9d8df}
+.lt-adaptive-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr));gap:12px;margin:16px 0}
+.lt-adaptive-grid article{border:1px solid #3f5c72;border-radius:10px;padding:14px;background:#1d3045;display:flex;flex-direction:column;gap:10px;min-width:0}
+.lt-adaptive-grid h3{margin:0;font-size:17px;color:#f0f5ff}.lt-adaptive-meta,.lt-adaptive-stats{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;font-size:13px;color:#b3cfdf}
+.lt-adaptive-meta span:first-child{color:#89e7db;font-weight:600}
+.lt-adaptive-stats{margin-top:auto;padding-top:10px;border-top:1px solid #455c71}
+.lt-adaptive-actions{display:flex;flex-wrap:wrap;gap:8px}.lt-adaptive-actions button,.lt-adaptive-actions a{min-height:39px}
+.lt-adaptive-dashboard{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:16px 0;flex-wrap:wrap}.lt-adaptive-dashboard h2{font-size:20px;margin:0 0 5px}.lt-adaptive-dashboard p{margin:0}
+@media(max-width:600px){.lt-adaptive-panel{padding:12px}.lt-adaptive-panel .lt-adaptive-heading{flex-wrap:wrap}.lt-debug-diff>div{grid-template-columns:1fr}}
+
+/* Keep the two learning tools consistent with the existing learning workspace. */
+.lt-adaptive-panel .lt-adaptive-heading{background:transparent;border:0;color:inherit}
+.lt-adaptive-panel .lt-adaptive-heading h2,.lt-adaptive-panel .lt-adaptive-heading p{background:transparent}
+.revision-notebook{display:grid;gap:18px}
+.revision-notebook h2,.revision-notebook h3,.revision-notebook p{margin:0}
+.revision-notebook .lt-revision-heading{display:grid;gap:8px}
+.revision-notebook .lt-revision-section{display:grid;gap:12px}
+.revision-notebook .lt-revision-section-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.revision-notebook .lt-revision-empty,.revision-notebook .lt-revision-item{display:grid;gap:12px}
+.revision-notebook .lt-revision-empty svg{color:#b9d8df}
+.revision-notebook .lt-revision-empty p,.revision-notebook .lt-revision-item p{line-height:1.6;overflow-wrap:anywhere}
+.revision-notebook .lt-revision-item summary{cursor:pointer;line-height:1.5;overflow-wrap:anywhere}
+.revision-notebook .lt-revision-item[open] summary{margin-bottom:12px}
+.revision-notebook .lt-revision-item[open]>:not(summary){margin-top:10px}
+.revision-notebook .lt-revision-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.revision-notebook .lt-revision-label{font-size:14px;color:#c0cee0}
+.revision-notebook .lt-revision-status{font-size:14px;color:#9ce3d9;margin-left:8px}
+.revision-notebook .lt-revision-status.pending{color:#f6c6a5}
+.revision-notebook .lt-revision-note{white-space:pre-wrap}
+.revision-notebook .lt-revision-count{font-size:14px;color:#b9c8db}

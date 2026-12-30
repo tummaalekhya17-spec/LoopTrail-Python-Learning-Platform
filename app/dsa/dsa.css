@@ -1,0 +1,20 @@
+.lt-dsa{--dsa-ink:#f3f6ff;--dsa-copy:#c5d3e4}
+.lt-dsa-roadhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lt-dsa-roadhead h2{font-size:22px;margin:0;color:var(--dsa-ink)}
+.lt-dsa-roadhead label{display:flex;align-items:center;gap:8px;color:var(--dsa-copy);font-size:15px}
+.lt-dsa-roadhead select{background:#142335;color:#e5f3ff;padding:9px;border:1px solid #526c80;border-radius:8px;font:inherit}
+.lt-dsa-topic p{line-height:1.6;flex:1}
+.lt-dsa-lesson{padding:22px;display:grid;gap:13px;align-content:start;min-width:0}
+.lt-dsa-lesson h2,.lt-dsa-lesson h3,.lt-dsa-lesson h4{margin:0;color:var(--dsa-ink)}
+.lt-dsa-lesson p,.lt-dsa-lesson li{color:var(--dsa-copy);line-height:1.65;font-size:16px;margin:0}
+.lt-dsa-lesson ul,.lt-dsa-lesson ol{padding-left:22px;margin:0;display:grid;gap:8px}
+.lt-dsa-complexity,.lt-dsa-caution{display:flex;align-items:flex-start;gap:12px;padding:14px;border-radius:9px;background:#203c42;border:1px solid #4b777b;color:#b8f4dc}
+.lt-dsa-caution{background:#3a3037;border-color:#755e58;color:#ffe1ad}
+.lt-dsa-complexity svg,.lt-dsa-caution svg{flex-shrink:0}
+.lt-dsa-complexity p,.lt-dsa-caution p{margin-top:4px}
+.lt-dsa-example{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.lt-dsa-trace{min-height:90px;display:flex;align-items:center;border-left:3px solid #7ed6d5;background:#1c3645;border-radius:7px;padding:18px;color:#f2fcff;font-size:18px}
+.lt-dsa-trace-list li.active{color:#9be8e0;font-weight:600}
+.lt-dsa-hint{border:1px solid #7d7251;background:#39362a;padding:12px;border-radius:9px;color:#ffe1a6!important}
+.lt-dsa .quiz-code,.lt-dsa .test-expected{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:780px){.lt-dsa-example{grid-template-columns:1fr}.lt-dsa-lesson{padding:16px}}

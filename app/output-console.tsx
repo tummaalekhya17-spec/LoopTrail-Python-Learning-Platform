@@ -1,0 +1,7 @@
+"use client";
+import {useState} from "react";
+import type {DebugResult} from "./debugger-engine";
+export default function OutputConsole({result,expected,busy}:{result:(DebugResult&{passed?:number;total?:number})|null;expected:string;busy:boolean}){
+ const [tab,setTab]=useState("actual"),[open,setOpen]=useState(true);
+ return <section className={"test-console "+(result?.ok?"lt-answer-success":"")} aria-label="Output console"><div><strong>Output console</strong><button className="student-secondary" onClick={()=>setOpen(!open)} aria-expanded={open}>{open?"Collapse":"Expand"}</button></div>{open&&<><div className="lt-console-tabs" role="group" aria-label="Output views">{[["actual","Actual output"],["expected","Expected output"],["tests","Test cases"],["error","Errors"]].map(([id,label])=><button key={id} className="student-secondary" aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div><div role="status">{tab==="actual"?<pre>{busy?"Executing Python…":result?.output??"(Run your code to see output)"}</pre>:tab==="expected"?<pre>{expected||"(No output)"}</pre>:tab==="tests"?<p>{result?(result.total!==undefined?result.passed+"/"+result.total+" cases passed":result.ok?"Output verified":"Output not verified"):"Run or submit code to check tests."}</p>:<p>{result&&!result.ok?result.message:result?.ok?"No error reported.":"No execution yet."}</p>}{result&&<p className={result.ok?"test-ok":"test-error"}>{result.message}</p>}</div></>}</section>
+}

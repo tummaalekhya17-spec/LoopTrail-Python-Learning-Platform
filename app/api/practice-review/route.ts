@@ -1,0 +1,8 @@
+import {env} from "cloudflare:workers";
+import {getChatGPTUser} from "../../chatgpt-auth";
+import {safePost} from "../../local-auth";
+import {validEvent,type PracticeEvent} from "../../review-model";
+export const dynamic="force-dynamic";
+const response=(value:unknown,status=200)=>Response.json(value,{status,headers:{"Cache-Control":"private, no-store"}});
+export async function GET(){const user=await getChatGPTUser();if(!user)return response({},401);const prefix=user.userId+":review:";const rows=await env.DB!.prepare("SELECT data FROM coding_test_progress WHERE user=? AND substr(key,1,?)=? ORDER BY updated_at DESC LIMIT 2000").bind(user.userId,prefix.length,prefix).all<{data:string}>();const events:PracticeEvent[]=[];for(const r of rows.results){try{const e=JSON.parse(r.data);if(validEvent(e))events.push(e)}catch{}}return response({events})}
+export async function POST(req:Request){if(!safePost(req))return response({},403);const user=await getChatGPTUser();if(!user)return response({},401);if(!req.headers.get("content-type")?.includes("application/json"))return response({},400);let events:unknown;try{const raw=await req.text();if(raw.length>450000)return response({},413);events=JSON.parse(raw).events}catch{return response({},400)}if(!Array.isArray(events)||events.length<1||events.length>30||!events.every(validEvent))return response({},400);const statements=events.map(e=>env.DB!.prepare("INSERT INTO coding_test_progress(key,user,data,updated_at) VALUES(?,?,?,?) ON CONFLICT(key) DO NOTHING").bind(user.userId+":review:"+e.id,user.userId,JSON.stringify(e),e.time));await env.DB!.batch(statements);return response({saved:events.length})}

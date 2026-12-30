@@ -1,0 +1,1630 @@
+{
+  "lessons": [
+    {
+      "id": "arrays",
+      "title": "Arrays & lists",
+      "intro": "An array stores elements in order. Python lists are dynamic arrays: they support indexed access and can grow. Use lists for ordered numeric data and sequences.",
+      "points": [
+        "Indexing is zero-based; a negative index counts from the end.",
+        "Traverse once when searching for an aggregate; do not repeatedly scan the entire list.",
+        "Sliding windows reuse the previous window sum; prefix sums accelerate range queries.",
+        "Copying a list uses additional space; in-place updates change the original."
+      ],
+      "example": "a = [3, 7, 2, 9]\nbest = a[0]\nfor x in a:\n    if x > best:\n        best = x\nprint(best)",
+      "output": "9",
+      "trace": [
+        "Start best = 3.",
+        "Visit 7, update best to 7.",
+        "Visit 2, keep 7.",
+        "Visit 9, update best to 9."
+      ],
+      "complexity": "Index access O(1); traversal O(n); append amortized O(1); insertion at front O(n).",
+      "mistake": "Do not initialize maximum to 0 when all values might be negative.",
+      "lesson": "extended-17"
+    },
+    {
+      "id": "strings",
+      "title": "Strings",
+      "intro": "Strings are immutable sequences of Unicode characters. Indexing and slicing read characters; changes produce new strings. Frequency maps and two-pointer scans solve many interview tasks.",
+      "points": [
+        "Use s[i] for a character and s[start:stop] for a slice.",
+        "Use a dictionary to count repeated characters.",
+        "Two pointers can compare a string from both ends without copying it.",
+        "For building many characters, accumulate a list and join once."
+      ],
+      "example": "s = \"banana\"\ncounts = {}\nfor ch in s:\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts[\"a\"])",
+      "output": "3",
+      "trace": [
+        "b → 1",
+        "a → 1, n → 1",
+        "a → 2, n → 2",
+        "a → 3; print 3."
+      ],
+      "complexity": "Traversal O(n), frequency counting O(n) average time and O(k) space for k distinct characters.",
+      "mistake": "Avoid treating strings as mutable lists; s[0] = \"x\" is invalid.",
+      "lesson": "extended-13"
+    },
+    {
+      "id": "search",
+      "title": "Searching",
+      "intro": "Searching locates a target in a collection. Linear search works on any sequence. Binary search repeatedly discards half of a sorted search interval.",
+      "points": [
+        "Linear search scans from the start until a match is found.",
+        "Binary search requires ordered values and maintains low/high boundaries.",
+        "Update low = mid+1 or high = mid-1 so the interval shrinks.",
+        "For duplicates, continue left to locate the first occurrence."
+      ],
+      "example": "a = [2, 5, 7, 11, 16]\ntarget = 11\nlo, hi = 0, len(a)-1\nwhile lo <= hi:\n    mid = (lo+hi)//2\n    if a[mid] == target:\n        print(mid)\n        break\n    if a[mid] < target:\n        lo = mid+1\n    else:\n        hi = mid-1",
+      "output": "3",
+      "trace": [
+        "lo=0, hi=4, mid=2: 7 < 11.",
+        "lo=3, hi=4, mid=3: 11 found."
+      ],
+      "complexity": "Linear O(n) time; binary O(log n) time and O(1) iterative auxiliary space.",
+      "mistake": "Do not use binary search on an unsorted list.",
+      "lesson": "extended-17"
+    },
+    {
+      "id": "sorting",
+      "title": "Sorting",
+      "intro": "Sorting organizes data by an ordering rule. Selection sort chooses the remaining minimum; insertion sort shifts larger elements to insert the next value. Merge sort recursively sorts halves then merges them.",
+      "points": [
+        "Choose an algorithm based on input size, memory and the stability requirement.",
+        "Stable sorting preserves the original order of equal keys.",
+        "Insertion sort is often efficient on nearly sorted small inputs.",
+        "Python sorted() returns a new list; list.sort() modifies in place."
+      ],
+      "example": "a = [4, 2, 3, 1]\nfor i in range(1, len(a)):\n    key = a[i]\n    j = i-1\n    while j >= 0 and a[j] > key:\n        a[j+1] = a[j]\n        j -= 1\n    a[j+1] = key\nprint(*a)",
+      "output": "1 2 3 4",
+      "trace": [
+        "Insert 2: [2, 4, 3, 1].",
+        "Insert 3: [2, 3, 4, 1].",
+        "Insert 1: [1, 2, 3, 4]."
+      ],
+      "complexity": "Insertion/selection worst-case O(n²); merge sort O(n log n) time and O(n) auxiliary space.",
+      "mistake": "Do not assign a = a.sort(); sort returns None.",
+      "lesson": "extended-16"
+    },
+    {
+      "id": "stack",
+      "title": "Stack",
+      "intro": "A stack follows LIFO: last in, first out. Python lists support append (push), pop (remove top) and [-1] (peek). Stacks model nested syntax, undo operations and monotonic scans.",
+      "points": [
+        "Push and pop only at the same end.",
+        "Check emptiness before popping or peeking.",
+        "Balanced brackets require the most recent opening bracket to match a closing one.",
+        "A monotonic stack retains ordered candidates and can eliminate each item once."
+      ],
+      "example": "stack = []\nfor x in [10, 20, 30]:\n    stack.append(x)\nprint(stack.pop())\nprint(stack[-1])",
+      "output": "30\n20",
+      "trace": [
+        "Push 10, then 20, then 30.",
+        "Pop returns 30; stack is [10,20].",
+        "Peek returns 20 without removal."
+      ],
+      "complexity": "List append amortized O(1), pop from end O(1), storage O(n).",
+      "mistake": "pop(0) is not a stack operation; it removes the oldest item.",
+      "lesson": "extended-15"
+    },
+    {
+      "id": "queue",
+      "title": "Queue",
+      "intro": "A queue follows FIFO: first in, first out. collections.deque supports appending at the back and popleft at the front efficiently. Use queues for scheduling, buffering and breadth-first traversal.",
+      "points": [
+        "Enqueue at the back; dequeue from the front.",
+        "A deque supports O(1) amortized operations at both ends.",
+        "List pop(0) shifts subsequent elements and takes O(n).",
+        "A monotonic deque can keep candidates for a moving-window maximum."
+      ],
+      "example": "from collections import deque\nq = deque()\nq.append(\"A\")\nq.append(\"B\")\nprint(q.popleft())\nprint(q[0])",
+      "output": "A\nB",
+      "trace": [
+        "A joins, then B joins.",
+        "A leaves first.",
+        "B is now the front."
+      ],
+      "complexity": "Deque append/popleft O(1) amortized; queue space O(n).",
+      "mistake": "Avoid removing from an empty queue.",
+      "lesson": "extended-15"
+    },
+    {
+      "id": "linked",
+      "title": "Linked lists",
+      "intro": "A singly linked list consists of nodes linked by next references. Unlike dynamic arrays, random indexed access requires walking links. The head points to the first node and None marks the end.",
+      "points": [
+        "Every node stores data and a next reference.",
+        "Traverse from head while current is not None.",
+        "Insert after a known node in O(1) by changing links.",
+        "To reverse, track previous, current and next so remaining nodes are not lost."
+      ],
+      "example": "class Node:\n    def __init__(self, value):\n        self.value = value\n        self.next = None\n\nhead = Node(10)\nhead.next = Node(20)\ncur = head\nwhile cur is not None:\n    print(cur.value)\n    cur = cur.next",
+      "output": "10\n20",
+      "trace": [
+        "head points to Node(10).",
+        "Its next points to Node(20).",
+        "After visiting 20, next is None."
+      ],
+      "complexity": "Traversal/search O(n), insertion after known node O(1), storage O(n).",
+      "mistake": "Do not overwrite current.next before saving the next node during reversal.",
+      "lesson": "extended-26"
+    },
+    {
+      "id": "recursion",
+      "title": "Recursion",
+      "intro": "Recursion solves a problem by invoking the same function on a smaller instance. Every call has its own stack frame. A base case ends the chain; recursive results then return to callers.",
+      "points": [
+        "Define a base case before recursive calls.",
+        "Make each call reduce the problem size.",
+        "Track both descent and return values when dry-running.",
+        "Repeated overlapping subproblems can be cached with memoization; otherwise recursion can be expensive."
+      ],
+      "example": "def factorial(n):\n    if n <= 1:\n        return 1\n    return n * factorial(n-1)\nprint(factorial(4))",
+      "output": "24",
+      "trace": [
+        "factorial(4) calls factorial(3).",
+        "Calls reach factorial(1) = 1.",
+        "Return values: 2, 6, 24."
+      ],
+      "complexity": "Factorial O(n) time and O(n) call stack; naive Fibonacci exponential time, memoization O(n) time and space.",
+      "mistake": "Missing or unreachable base cases cause recursion errors.",
+      "lesson": "extended-29"
+    },
+    {
+      "id": "complexity",
+      "title": "Time & space complexity",
+      "intro": "Big-O expresses how resource use grows as input size increases; it is not a stopwatch measurement. Count dominant operations and auxiliary storage independently.",
+      "points": [
+        "Drop constant factors and lower-order terms in asymptotic growth.",
+        "Sequential loops add their costs; independent nested loops multiply.",
+        "A loop that halves its input each iteration is logarithmic.",
+        "Space analysis includes auxiliary data and recursion frames; state whether input/output storage is excluded."
+      ],
+      "example": "n = 8\nsteps = 0\nwhile n > 1:\n    n //= 2\n    steps += 1\nprint(steps)",
+      "output": "3",
+      "trace": [
+        "8 → 4: one step.",
+        "4 → 2: two steps.",
+        "2 → 1: three steps."
+      ],
+      "complexity": "O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(2ⁿ) as n grows; halving loop uses O(log n) time and O(1) space.",
+      "mistake": "Do not call two consecutive O(n) loops O(n²); they add to O(n).",
+      "lesson": "for"
+    },
+    {
+      "id": "hashing",
+      "title": "Hashing & frequency maps",
+      "intro": "Hash tables map keys to values using hash codes. Python dictionaries and sets provide average constant-time lookup for hashable keys. Use them to count, remember seen values and avoid repeated scanning.",
+      "points": [
+        "Keys must be hashable, such as strings, integers and tuples of hashable values.",
+        "Dictionary get(key, default) avoids KeyError.",
+        "Sets store unique values and support membership checks.",
+        "Hash table lookup is average O(1), not a guaranteed worst-case."
+      ],
+      "example": "a = [2, 5, 2, 3, 5, 2]\nfreq = {}\nfor x in a:\n    freq[x] = freq.get(x, 0) + 1\nprint(freq[2])",
+      "output": "3",
+      "trace": [
+        "First 2 gives freq[2]=1.",
+        "After the second 2, count is 2.",
+        "Final 2 increments count to 3."
+      ],
+      "complexity": "Average O(n) time, O(k) space for k unique keys.",
+      "mistake": "A list is mutable and cannot be a dictionary key.",
+      "lesson": "extended-24"
+    },
+    {
+      "id": "trees",
+      "title": "Tree fundamentals",
+      "intro": "A tree is a hierarchical structure of nodes with parent–child relationships and no cycles. A binary tree permits up to two children per node. Traversal may be preorder, inorder, postorder or level order.",
+      "points": [
+        "Root has no parent; leaves have no children.",
+        "Inorder visits left, root, right. Preorder visits root first.",
+        "A binary search tree stores smaller keys to the left and larger keys to the right.",
+        "An implicit array tree uses children 2*i+1 and 2*i+2."
+      ],
+      "example": "a = [8, 4, 12, 2, 6]\ndef inorder(i):\n    if i >= len(a):\n        return\n    inorder(2*i+1)\n    print(a[i])\n    inorder(2*i+2)\ninorder(0)",
+      "output": "2\n4\n6\n8\n12",
+      "trace": [
+        "Descend from 8 to 4 to 2.",
+        "Visit 2, then 4, then 6.",
+        "Visit 8, then right child 12."
+      ],
+      "complexity": "A traversal visits n nodes in O(n) time; recursion uses O(h) auxiliary space for height h.",
+      "mistake": "Do not assume every binary tree is a binary search tree.",
+      "lesson": "extended-29"
+    },
+    {
+      "id": "graphs",
+      "title": "Graph fundamentals",
+      "intro": "Graphs describe vertices connected by edges. An adjacency list records neighbors. Breadth-first search uses a queue and marks visited vertices; depth-first search uses recursion or a stack.",
+      "points": [
+        "Undirected edges connect both ways; directed edges connect one way.",
+        "BFS discovers unweighted shortest paths by distance layers.",
+        "Use a visited set to avoid revisiting cycles.",
+        "Disconnected graphs require starting from every unvisited component."
+      ],
+      "example": "from collections import deque\ng = [[1, 2], [0, 3], [0], [1]]\nseen = {0}\nq = deque([0])\nwhile q:\n    v = q.popleft()\n    print(v)\n    for u in g[v]:\n        if u not in seen:\n            seen.add(u)\n            q.append(u)",
+      "output": "0\n1\n2\n3",
+      "trace": [
+        "Start at vertex 0.",
+        "Visit its neighbors 1 and 2.",
+        "Visit 3 from vertex 1; do not revisit 0."
+      ],
+      "complexity": "Adjacency-list BFS/DFS O(V+E) time, O(V) traversal space beyond graph storage.",
+      "mistake": "Mark nodes when enqueuing them, not after removal, to avoid duplicates.",
+      "lesson": "extended-17"
+    }
+  ],
+  "questions": [
+    {
+      "id": "arrays-easy",
+      "topic": "arrays",
+      "difficulty": "Easy",
+      "title": "Maximum reading",
+      "prompt": "Read one line containing 1–100 space-separated integers. Print the largest integer.",
+      "solution": "a=list(map(int,input().split()))\nprint(max(a))",
+      "cases": [
+        {
+          "input": [
+            "-7 -3 -9"
+          ],
+          "expected": "-3"
+        },
+        {
+          "input": [
+            "4 2 8 1"
+          ],
+          "expected": "8"
+        },
+        {
+          "input": [
+            "5"
+          ],
+          "expected": "5"
+        },
+        {
+          "input": [
+            "0 0 -1"
+          ],
+          "expected": "0"
+        }
+      ],
+      "hint": "Initialize from the first element, then compare each item.",
+      "complexity": "O(n) time; O(1) auxiliary space beyond input."
+    },
+    {
+      "id": "arrays-medium",
+      "topic": "arrays",
+      "difficulty": "Medium",
+      "title": "Move zero readings",
+      "prompt": "Read one line of 1–100 integers. Move all zeros to the end while preserving the order of nonzero values. Print the resulting integers separated by spaces.",
+      "solution": "a=list(map(int,input().split()))\nb=[x for x in a if x!=0]\nb += [0]*(len(a)-len(b))\nprint(*b)",
+      "cases": [
+        {
+          "input": [
+            "0 3 0 4 2"
+          ],
+          "expected": "3 4 2 0 0"
+        },
+        {
+          "input": [
+            "0 0"
+          ],
+          "expected": "0 0"
+        },
+        {
+          "input": [
+            "1 2 3"
+          ],
+          "expected": "1 2 3"
+        },
+        {
+          "input": [
+            "-1 0 -2 0"
+          ],
+          "expected": "-1 -2 0 0"
+        }
+      ],
+      "hint": "Collect nonzero elements, then append the required zero count.",
+      "complexity": "O(n) time, O(n) auxiliary space; a two-pointer in-place alternative uses O(1)."
+    },
+    {
+      "id": "arrays-hard",
+      "topic": "arrays",
+      "difficulty": "Hard",
+      "title": "Largest fixed window",
+      "prompt": "First line: 1–100 integers. Second line: k (1 ≤ k ≤ list length). Print the largest sum of any k consecutive elements.",
+      "solution": "a=list(map(int,input().split()))\nk=int(input())\ns=sum(a[:k])\nbest=s\nfor i in range(k,len(a)):\n    s+=a[i]-a[i-k]\n    best=max(best,s)\nprint(best)",
+      "cases": [
+        {
+          "input": [
+            "2 1 5 1 3 2",
+            "3"
+          ],
+          "expected": "9"
+        },
+        {
+          "input": [
+            "-5 -2 -3",
+            "2"
+          ],
+          "expected": "-5"
+        },
+        {
+          "input": [
+            "1 2 3",
+            "3"
+          ],
+          "expected": "6"
+        },
+        {
+          "input": [
+            "6 1 9",
+            "1"
+          ],
+          "expected": "9"
+        }
+      ],
+      "hint": "Subtract the outgoing number and add the incoming one.",
+      "complexity": "O(n) time; O(1) auxiliary space if summing without slicing."
+    },
+    {
+      "id": "strings-easy",
+      "topic": "strings",
+      "difficulty": "Easy",
+      "title": "Vowel count",
+      "prompt": "Read one line of text (ASCII letters and spaces). Count English vowels a,e,i,o,u, ignoring case. Print the total.",
+      "solution": "s=input().lower()\nprint(sum(1 for c in s if c in \"aeiou\"))",
+      "cases": [
+        {
+          "input": [
+            "Hello World"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "AEIOU"
+          ],
+          "expected": "5"
+        },
+        {
+          "input": [
+            "rhythm"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "a b e"
+          ],
+          "expected": "2"
+        }
+      ],
+      "hint": "Convert to lowercase and count characters in the vowel set.",
+      "complexity": "O(n) time; lowercasing creates O(n) space."
+    },
+    {
+      "id": "strings-medium",
+      "topic": "strings",
+      "difficulty": "Medium",
+      "title": "Anagram pair",
+      "prompt": "Read two lines of lowercase English letters. Print YES if they contain the same letters with the same multiplicities; otherwise NO.",
+      "solution": "a=input()\nb=input()\nprint(\"YES\" if sorted(a)==sorted(b) else \"NO\")",
+      "cases": [
+        {
+          "input": [
+            "listen",
+            "silent"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "aab",
+            "abb"
+          ],
+          "expected": "NO"
+        },
+        {
+          "input": [
+            "abc",
+            "abc"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "a",
+            "aa"
+          ],
+          "expected": "NO"
+        }
+      ],
+      "hint": "Compare frequency maps or sorted character lists.",
+      "complexity": "Sorting approach O(n log n + m log m) time, O(n+m) space; counting can be linear."
+    },
+    {
+      "id": "strings-hard",
+      "topic": "strings",
+      "difficulty": "Hard",
+      "title": "Longest unique substring",
+      "prompt": "Read one line of lowercase letters (1–100 characters). Print the length of the longest contiguous substring containing no repeated characters.",
+      "solution": "s=input()\nlast={}\nleft=0\nbest=0\nfor right,ch in enumerate(s):\n    if ch in last:\n        left=max(left,last[ch]+1)\n    last[ch]=right\n    best=max(best,right-left+1)\nprint(best)",
+      "cases": [
+        {
+          "input": [
+            "abcabcbb"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "bbbbb"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "pwwkew"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "abba"
+          ],
+          "expected": "2"
+        }
+      ],
+      "hint": "Maintain a left boundary and each character’s most recent index.",
+      "complexity": "O(n) average time, O(k) space for distinct characters."
+    },
+    {
+      "id": "search-easy",
+      "topic": "search",
+      "difficulty": "Easy",
+      "title": "Locate first match",
+      "prompt": "First line: 1–100 integers. Second line: target. Print its first zero-based index, or -1 if absent.",
+      "solution": "a=list(map(int,input().split()))\nt=int(input())\nans=-1\nfor i,x in enumerate(a):\n    if x==t:\n        ans=i\n        break\nprint(ans)",
+      "cases": [
+        {
+          "input": [
+            "9 4 7 4",
+            "4"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "1 2",
+            "8"
+          ],
+          "expected": "-1"
+        },
+        {
+          "input": [
+            "2",
+            "2"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "3 3",
+            "3"
+          ],
+          "expected": "0"
+        }
+      ],
+      "hint": "Scan from left to right; stop at the first match.",
+      "complexity": "O(n) time, O(1) auxiliary space."
+    },
+    {
+      "id": "search-medium",
+      "topic": "search",
+      "difficulty": "Medium",
+      "title": "Binary search index",
+      "prompt": "First line: 1–100 distinct integers sorted in ascending order. Second line: target. Use binary search to print its zero-based index, or -1.",
+      "solution": "a=list(map(int,input().split()))\nt=int(input())\nlo,hi=0,len(a)-1\nans=-1\nwhile lo<=hi:\n    mid=(lo+hi)//2\n    if a[mid]==t:\n        ans=mid\n        break\n    elif a[mid]<t: lo=mid+1\n    else: hi=mid-1\nprint(ans)",
+      "cases": [
+        {
+          "input": [
+            "1 3 5 8 12",
+            "8"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "-5 -1 2",
+            "-5"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "1 2 4",
+            "3"
+          ],
+          "expected": "-1"
+        },
+        {
+          "input": [
+            "7",
+            "7"
+          ],
+          "expected": "0"
+        }
+      ],
+      "hint": "Halve the remaining interval; track the answer separately.",
+      "complexity": "O(log n) time, O(1) auxiliary space."
+    },
+    {
+      "id": "search-hard",
+      "topic": "search",
+      "difficulty": "Hard",
+      "title": "First and last occurrence",
+      "prompt": "First line: 1–100 sorted integers, possibly repeated. Second: target. Print first and last zero-based index separated by a space; print -1 -1 when absent. Use binary search.",
+      "solution": "a=list(map(int,input().split()))\nt=int(input())\ndef boundary(first):\n    lo,hi=0,len(a)-1\n    ans=-1\n    while lo<=hi:\n        m=(lo+hi)//2\n        if a[m]==t:\n            ans=m\n            if first: hi=m-1\n            else: lo=m+1\n        elif a[m]<t: lo=m+1\n        else: hi=m-1\n    return ans\nprint(boundary(True),boundary(False))",
+      "cases": [
+        {
+          "input": [
+            "1 2 2 2 5",
+            "2"
+          ],
+          "expected": "1 3"
+        },
+        {
+          "input": [
+            "1 1 1",
+            "1"
+          ],
+          "expected": "0 2"
+        },
+        {
+          "input": [
+            "1 3 5",
+            "4"
+          ],
+          "expected": "-1 -1"
+        },
+        {
+          "input": [
+            "2 3 3 7",
+            "7"
+          ],
+          "expected": "3 3"
+        }
+      ],
+      "hint": "Run binary search twice, continuing toward the relevant edge after a match.",
+      "complexity": "O(log n) time, O(1) auxiliary space."
+    },
+    {
+      "id": "sorting-easy",
+      "topic": "sorting",
+      "difficulty": "Easy",
+      "title": "Sort marks",
+      "prompt": "Read 1–100 integers. Print them in nondecreasing order, separated by spaces.",
+      "solution": "a=list(map(int,input().split()))\nprint(*sorted(a))",
+      "cases": [
+        {
+          "input": [
+            "4 1 7 2"
+          ],
+          "expected": "1 2 4 7"
+        },
+        {
+          "input": [
+            "3 3 -1"
+          ],
+          "expected": "-1 3 3"
+        },
+        {
+          "input": [
+            "9"
+          ],
+          "expected": "9"
+        },
+        {
+          "input": [
+            "5 4 3 2"
+          ],
+          "expected": "2 3 4 5"
+        }
+      ],
+      "hint": "Use sorted or implement a simple sort.",
+      "complexity": "Python sorted: O(n log n) worst-case time and O(n) additional space."
+    },
+    {
+      "id": "sorting-medium",
+      "topic": "sorting",
+      "difficulty": "Medium",
+      "title": "Insertion shifts",
+      "prompt": "Read 1–100 integers. Simulate insertion sort, counting each shift of an earlier element to the right (strictly greater than the key). Print the shift count, then the sorted values on a new line.",
+      "solution": "a=list(map(int,input().split()))\nshifts=0\nfor i in range(1,len(a)):\n    k=a[i]\n    j=i-1\n    while j>=0 and a[j]>k:\n        a[j+1]=a[j]\n        j-=1\n        shifts+=1\n    a[j+1]=k\nprint(shifts)\nprint(*a)",
+      "cases": [
+        {
+          "input": [
+            "4 3 2 1"
+          ],
+          "expected": "6\n1 2 3 4"
+        },
+        {
+          "input": [
+            "1 2 3"
+          ],
+          "expected": "0\n1 2 3"
+        },
+        {
+          "input": [
+            "2 2 1"
+          ],
+          "expected": "2\n1 2 2"
+        },
+        {
+          "input": [
+            "8"
+          ],
+          "expected": "0\n8"
+        }
+      ],
+      "hint": "Count each assignment that shifts a larger element; equal values need no shift.",
+      "complexity": "O(n²) worst-case time, O(1) auxiliary space."
+    },
+    {
+      "id": "sorting-hard",
+      "topic": "sorting",
+      "difficulty": "Hard",
+      "title": "Merge two sorted feeds",
+      "prompt": "Read two nonempty lines of ascending sorted integers (up to 100 each). Merge them into a single sorted sequence, preserving duplicates, and print it. Do not re-sort the entire result.",
+      "solution": "a=list(map(int,input().split()))\nb=list(map(int,input().split()))\ni=j=0\nout=[]\nwhile i<len(a) and j<len(b):\n    if a[i]<=b[j]:\n        out.append(a[i])\n        i+=1\n    else:\n        out.append(b[j])\n        j+=1\nout.extend(a[i:])\nout.extend(b[j:])\nprint(*out)",
+      "cases": [
+        {
+          "input": [
+            "1 4 7",
+            "2 3 8"
+          ],
+          "expected": "1 2 3 4 7 8"
+        },
+        {
+          "input": [
+            "1 1",
+            "1 2"
+          ],
+          "expected": "1 1 1 2"
+        },
+        {
+          "input": [
+            "-3 -1",
+            "0"
+          ],
+          "expected": "-3 -1 0"
+        },
+        {
+          "input": [
+            "9",
+            "1 2 3"
+          ],
+          "expected": "1 2 3 9"
+        }
+      ],
+      "hint": "Advance one of two pointers, then append the remaining suffix.",
+      "complexity": "O(n+m) time and O(n+m) output space."
+    },
+    {
+      "id": "stack-easy",
+      "topic": "stack",
+      "difficulty": "Easy",
+      "title": "Undo last entry",
+      "prompt": "Read a line of 1–100 integers representing pushes onto an empty stack. Pop the last value. Print it, then print the remaining values in insertion order on the next line (blank when empty).",
+      "solution": "s=list(map(int,input().split()))\nprint(s.pop())\nprint(*s)",
+      "cases": [
+        {
+          "input": [
+            "5 8 3"
+          ],
+          "expected": "3\n5 8"
+        },
+        {
+          "input": [
+            "2 4"
+          ],
+          "expected": "4\n2"
+        },
+        {
+          "input": [
+            "9 9 1"
+          ],
+          "expected": "1\n9 9"
+        },
+        {
+          "input": [
+            "-3 0"
+          ],
+          "expected": "0\n-3"
+        }
+      ],
+      "hint": "Use list.pop() without an index.",
+      "complexity": "O(n) input/output time, O(n) stack space."
+    },
+    {
+      "id": "stack-medium",
+      "topic": "stack",
+      "difficulty": "Medium",
+      "title": "Bracket validator",
+      "prompt": "Read a nonempty string containing only (), [], and {}. Print YES if every bracket is correctly matched and nested, else NO.",
+      "solution": "s=input()\npairs={\")\":\"(\",\"]\":\"[\",\"}\":\"{\"}\nstack=[]\nok=True\nfor ch in s:\n    if ch in \"([{\": stack.append(ch)\n    elif not stack or stack.pop()!=pairs[ch]:\n        ok=False\n        break\nprint(\"YES\" if ok and not stack else \"NO\")",
+      "cases": [
+        {
+          "input": [
+            "([]{})"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "([)]"
+          ],
+          "expected": "NO"
+        },
+        {
+          "input": [
+            "((("
+          ],
+          "expected": "NO"
+        },
+        {
+          "input": [
+            "}"
+          ],
+          "expected": "NO"
+        }
+      ],
+      "hint": "Push openings and require each close to match the top.",
+      "complexity": "O(n) time, O(n) worst-case stack space."
+    },
+    {
+      "id": "stack-hard",
+      "topic": "stack",
+      "difficulty": "Hard",
+      "title": "Next greater reading",
+      "prompt": "Read 1–100 integers. For each index, print the first strictly greater value to its right; print -1 when none exists. Print the answers in order.",
+      "solution": "a=list(map(int,input().split()))\nans=[-1]*len(a)\nstack=[]\nfor i,x in enumerate(a):\n    while stack and a[stack[-1]]<x:\n        ans[stack.pop()]=x\n    stack.append(i)\nprint(*ans)",
+      "cases": [
+        {
+          "input": [
+            "2 1 5 3"
+          ],
+          "expected": "5 5 -1 -1"
+        },
+        {
+          "input": [
+            "5 4 3"
+          ],
+          "expected": "-1 -1 -1"
+        },
+        {
+          "input": [
+            "2 2 3"
+          ],
+          "expected": "3 3 -1"
+        },
+        {
+          "input": [
+            "-2 -1 -3"
+          ],
+          "expected": "-1 -1 -1"
+        }
+      ],
+      "hint": "Store unresolved indices; when a larger value arrives, resolve smaller top elements.",
+      "complexity": "O(n) time and O(n) auxiliary space."
+    },
+    {
+      "id": "queue-easy",
+      "topic": "queue",
+      "difficulty": "Easy",
+      "title": "Serve the first customer",
+      "prompt": "First line: 1–100 integer customer IDs in arrival order. Second line: k (1 ≤ k ≤ number of IDs). Print the first k served IDs in FIFO order.",
+      "solution": "from collections import deque\nq=deque(map(int,input().split()))\nk=int(input())\nprint(*(q.popleft() for i in range(k)))",
+      "cases": [
+        {
+          "input": [
+            "10 20 30 40",
+            "2"
+          ],
+          "expected": "10 20"
+        },
+        {
+          "input": [
+            "4 5",
+            "2"
+          ],
+          "expected": "4 5"
+        },
+        {
+          "input": [
+            "7",
+            "1"
+          ],
+          "expected": "7"
+        },
+        {
+          "input": [
+            "9 8 7",
+            "1"
+          ],
+          "expected": "9"
+        }
+      ],
+      "hint": "Use deque.popleft to serve the earliest arrival.",
+      "complexity": "O(n+k) including input; O(n) storage."
+    },
+    {
+      "id": "queue-medium",
+      "topic": "queue",
+      "difficulty": "Medium",
+      "title": "Rotate the queue",
+      "prompt": "First line: 1–100 integers. Second line: k (0–1000). Move the front element to the back k times, then print the queue order.",
+      "solution": "from collections import deque\nq=deque(map(int,input().split()))\nk=int(input())%len(q)\nfor i in range(k):\n    q.append(q.popleft())\nprint(*q)",
+      "cases": [
+        {
+          "input": [
+            "1 2 3 4",
+            "2"
+          ],
+          "expected": "3 4 1 2"
+        },
+        {
+          "input": [
+            "7",
+            "10"
+          ],
+          "expected": "7"
+        },
+        {
+          "input": [
+            "5 6 7",
+            "0"
+          ],
+          "expected": "5 6 7"
+        },
+        {
+          "input": [
+            "1 2 3",
+            "7"
+          ],
+          "expected": "2 3 1"
+        }
+      ],
+      "hint": "Reduce the count modulo queue length before cycling.",
+      "complexity": "O(n+k mod n) time, O(n) queue space."
+    },
+    {
+      "id": "queue-hard",
+      "topic": "queue",
+      "difficulty": "Hard",
+      "title": "Maximum of each window",
+      "prompt": "First line: 1–100 integers. Second line: window length k (1 ≤ k ≤ n). Print the maximum of every consecutive window of length k.",
+      "solution": "from collections import deque\na=list(map(int,input().split()))\nk=int(input())\nq=deque()\nout=[]\nfor i,x in enumerate(a):\n    while q and q[0]<=i-k:\n        q.popleft()\n    while q and a[q[-1]]<=x:\n        q.pop()\n    q.append(i)\n    if i>=k-1:\n        out.append(a[q[0]])\nprint(*out)",
+      "cases": [
+        {
+          "input": [
+            "1 3 -1 -3 5 3 6 7",
+            "3"
+          ],
+          "expected": "3 3 5 5 6 7"
+        },
+        {
+          "input": [
+            "2 2 2",
+            "2"
+          ],
+          "expected": "2 2"
+        },
+        {
+          "input": [
+            "-5 -2 -3",
+            "1"
+          ],
+          "expected": "-5 -2 -3"
+        },
+        {
+          "input": [
+            "8 1 6",
+            "3"
+          ],
+          "expected": "8"
+        }
+      ],
+      "hint": "Store decreasing-value indices, remove expired indices at the front.",
+      "complexity": "O(n) time, O(k) auxiliary deque space (excluding output)."
+    },
+    {
+      "id": "linked-easy",
+      "topic": "linked",
+      "difficulty": "Easy",
+      "title": "Count linked nodes",
+      "prompt": "Read 1–100 integers, build a singly linked list with nodes in that order, then traverse it and print the number of nodes.",
+      "solution": "class Node:\n    def __init__(self,value):\n        self.value=value\n        self.next=None\nhead=None\ntail=None\nfor x in map(int,input().split()):\n    n=Node(x)\n    if head is None: head=n\n    else: tail.next=n\n    tail=n\ncount=0\ncur=head\nwhile cur is not None:\n    count+=1\n    cur=cur.next\nprint(count)",
+      "cases": [
+        {
+          "input": [
+            "4 6 8"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "9 9 9 9"
+          ],
+          "expected": "4"
+        },
+        {
+          "input": [
+            "-1 0"
+          ],
+          "expected": "2"
+        }
+      ],
+      "hint": "Build nodes with next links, then count by following them.",
+      "complexity": "O(n) time and O(n) node storage; traversal O(1) auxiliary space."
+    },
+    {
+      "id": "linked-medium",
+      "topic": "linked",
+      "difficulty": "Medium",
+      "title": "Middle node",
+      "prompt": "Read 1–100 integers and build a singly linked list. Return the middle node value; for an even length choose the second middle. Print the value.",
+      "solution": "class Node:\n    def __init__(self,value):\n        self.value=value\n        self.next=None\nhead=None\ntail=None\nfor x in map(int,input().split()):\n    n=Node(x)\n    if head is None: head=n\n    else: tail.next=n\n    tail=n\nslow=fast=head\nwhile fast is not None and fast.next is not None:\n    slow=slow.next\n    fast=fast.next.next\nprint(slow.value)",
+      "cases": [
+        {
+          "input": [
+            "1 2 3 4 5"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "2 4 6 8"
+          ],
+          "expected": "6"
+        },
+        {
+          "input": [
+            "9"
+          ],
+          "expected": "9"
+        },
+        {
+          "input": [
+            "5 1"
+          ],
+          "expected": "1"
+        }
+      ],
+      "hint": "Use slow and fast pointers; fast advances twice as quickly.",
+      "complexity": "O(n) time and O(1) auxiliary space after constructing nodes."
+    },
+    {
+      "id": "linked-hard",
+      "topic": "linked",
+      "difficulty": "Hard",
+      "title": "Reverse linked list",
+      "prompt": "Read 1–100 integers, build a singly linked list, reverse its next links in place, then print values from the new head separated by spaces.",
+      "solution": "class Node:\n    def __init__(self,value):\n        self.value=value\n        self.next=None\nhead=None\ntail=None\nfor x in map(int,input().split()):\n    n=Node(x)\n    if head is None: head=n\n    else: tail.next=n\n    tail=n\nprev=None\ncur=head\nwhile cur is not None:\n    nxt=cur.next\n    cur.next=prev\n    prev=cur\n    cur=nxt\nhead=prev\nout=[]\nwhile head is not None:\n    out.append(head.value)\n    head=head.next\nprint(*out)",
+      "cases": [
+        {
+          "input": [
+            "1 2 3 4"
+          ],
+          "expected": "4 3 2 1"
+        },
+        {
+          "input": [
+            "8"
+          ],
+          "expected": "8"
+        },
+        {
+          "input": [
+            "-1 2 -1"
+          ],
+          "expected": "-1 2 -1"
+        },
+        {
+          "input": [
+            "3 3 1"
+          ],
+          "expected": "1 3 3"
+        }
+      ],
+      "hint": "Save next, point current to previous, advance both pointers.",
+      "complexity": "O(n) time; reversal O(1) auxiliary space, output list O(n)."
+    },
+    {
+      "id": "recursion-easy",
+      "topic": "recursion",
+      "difficulty": "Easy",
+      "title": "Recursive sum",
+      "prompt": "Read n (0–30). Use recursion to print the sum of integers from 1 to n, with sum(0)=0.",
+      "solution": "def total(n):\n    if n==0: return 0\n    return n+total(n-1)\nprint(total(int(input())))",
+      "cases": [
+        {
+          "input": [
+            "5"
+          ],
+          "expected": "15"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "30"
+          ],
+          "expected": "465"
+        }
+      ],
+      "hint": "Base case n=0; otherwise return n + total(n-1).",
+      "complexity": "O(n) time, O(n) recursion stack."
+    },
+    {
+      "id": "recursion-medium",
+      "topic": "recursion",
+      "difficulty": "Medium",
+      "title": "Recursive palindrome",
+      "prompt": "Read a nonempty lowercase word (1–50 characters). Use recursion to print YES if it is a palindrome, else NO.",
+      "solution": "s=input()\ndef check(i,j):\n    if i>=j: return True\n    if s[i]!=s[j]: return False\n    return check(i+1,j-1)\nprint(\"YES\" if check(0,len(s)-1) else \"NO\")",
+      "cases": [
+        {
+          "input": [
+            "racecar"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "abca"
+          ],
+          "expected": "NO"
+        },
+        {
+          "input": [
+            "a"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "abba"
+          ],
+          "expected": "YES"
+        }
+      ],
+      "hint": "Compare endpoints and recurse toward the center.",
+      "complexity": "O(n) time and O(n) call stack."
+    },
+    {
+      "id": "recursion-hard",
+      "topic": "recursion",
+      "difficulty": "Hard",
+      "title": "Memoized staircase",
+      "prompt": "Read n (0–30). You may climb 1 or 2 steps at a time. Print the number of distinct ordered ways to reach exactly n steps; there is one way to reach 0. Use recursive memoization.",
+      "solution": "memo={0:1,1:1}\ndef ways(n):\n    if n not in memo:\n        memo[n]=ways(n-1)+ways(n-2)\n    return memo[n]\nprint(ways(int(input())))",
+      "cases": [
+        {
+          "input": [
+            "5"
+          ],
+          "expected": "8"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "20"
+          ],
+          "expected": "10946"
+        }
+      ],
+      "hint": "ways(n)=ways(n-1)+ways(n-2); cache each result.",
+      "complexity": "O(n) time and O(n) memo plus call stack."
+    },
+    {
+      "id": "complexity-easy",
+      "topic": "complexity",
+      "difficulty": "Easy",
+      "title": "Count linear operations",
+      "prompt": "Read n (0–100). A loop visits each index 0 through n-1 once. Print how many visits occur.",
+      "solution": "n=int(input())\ncount=0\nfor i in range(n):\n    count+=1\nprint(count)",
+      "cases": [
+        {
+          "input": [
+            "8"
+          ],
+          "expected": "8"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "100"
+          ],
+          "expected": "100"
+        }
+      ],
+      "hint": "Every index contributes exactly one visit.",
+      "complexity": "Counting loop O(n) time, O(1) space; formula n is O(1)."
+    },
+    {
+      "id": "complexity-medium",
+      "topic": "complexity",
+      "difficulty": "Medium",
+      "title": "Count halving steps",
+      "prompt": "Read positive integer n (1–100000). Repeatedly replace n with n // 2 until n ≤ 1. Print the number of replacements.",
+      "solution": "n=int(input())\nsteps=0\nwhile n>1:\n    n//=2\n    steps+=1\nprint(steps)",
+      "cases": [
+        {
+          "input": [
+            "16"
+          ],
+          "expected": "4"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "15"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "1000"
+          ],
+          "expected": "9"
+        }
+      ],
+      "hint": "Each iteration approximately halves n.",
+      "complexity": "O(log n) time, O(1) auxiliary space."
+    },
+    {
+      "id": "complexity-hard",
+      "topic": "complexity",
+      "difficulty": "Hard",
+      "title": "Count unordered pairs efficiently",
+      "prompt": "Read n (0–100000). A nested loop would visit each distinct index pair i<j among n elements once. Print the number of visits without enumerating all pairs.",
+      "solution": "n=int(input())\nprint(n*(n-1)//2)",
+      "cases": [
+        {
+          "input": [
+            "7"
+          ],
+          "expected": "21"
+        },
+        {
+          "input": [
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "1"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "100000"
+          ],
+          "expected": "4999950000"
+        }
+      ],
+      "hint": "Sum (n-1)+(n-2)+…+1; use the closed form for triangular numbers.",
+      "complexity": "O(1) arithmetic operations and O(1) auxiliary space under the usual fixed-width model; enumeration O(n²)."
+    },
+    {
+      "id": "hashing-easy",
+      "topic": "hashing",
+      "difficulty": "Easy",
+      "title": "Unique customer IDs",
+      "prompt": "Read 1–100 integers. Print the number of distinct IDs.",
+      "solution": "a=list(map(int,input().split()))\nprint(len(set(a)))",
+      "cases": [
+        {
+          "input": [
+            "1 2 1 2 3"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "4"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "-1 -1 0"
+          ],
+          "expected": "2"
+        },
+        {
+          "input": [
+            "3 3 3"
+          ],
+          "expected": "1"
+        }
+      ],
+      "hint": "A set contains each distinct value once.",
+      "complexity": "Average O(n) time and O(k) space."
+    },
+    {
+      "id": "hashing-medium",
+      "topic": "hashing",
+      "difficulty": "Medium",
+      "title": "Most frequent ID",
+      "prompt": "Read 1–100 integers. Print the most frequent value; if tied, print the smallest.",
+      "solution": "a=list(map(int,input().split()))\nfreq={}\nfor x in a:\n    freq[x]=freq.get(x,0)+1\nprint(min(freq,key=lambda x:(-freq[x],x)))",
+      "cases": [
+        {
+          "input": [
+            "2 3 2 3 1"
+          ],
+          "expected": "2"
+        },
+        {
+          "input": [
+            "5 5 1"
+          ],
+          "expected": "5"
+        },
+        {
+          "input": [
+            "-2 -1"
+          ],
+          "expected": "-2"
+        },
+        {
+          "input": [
+            "9"
+          ],
+          "expected": "9"
+        }
+      ],
+      "hint": "Count first, then choose highest count and smallest tie.",
+      "complexity": "Average O(n) time and O(k) space."
+    },
+    {
+      "id": "hashing-hard",
+      "topic": "hashing",
+      "difficulty": "Hard",
+      "title": "Pair sum existence",
+      "prompt": "First line: 1–100 integers. Second: target. Print YES if two different positions sum to target, else NO.",
+      "solution": "a=list(map(int,input().split()))\nt=int(input())\nseen=set()\nok=False\nfor x in a:\n    if t-x in seen:\n        ok=True\n        break\n    seen.add(x)\nprint(\"YES\" if ok else \"NO\")",
+      "cases": [
+        {
+          "input": [
+            "2 7 11 15",
+            "9"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "3",
+            "6"
+          ],
+          "expected": "NO"
+        },
+        {
+          "input": [
+            "3 3",
+            "6"
+          ],
+          "expected": "YES"
+        },
+        {
+          "input": [
+            "1 2 4",
+            "8"
+          ],
+          "expected": "NO"
+        }
+      ],
+      "hint": "Check whether the complement appeared before adding the current value.",
+      "complexity": "Average O(n) time and O(n) auxiliary space."
+    },
+    {
+      "id": "trees-easy",
+      "topic": "trees",
+      "difficulty": "Easy",
+      "title": "Count leaves of a complete tree",
+      "prompt": "Read 1–100 integers in level-order representing a complete binary tree. Print the number of leaf nodes.",
+      "solution": "a=list(map(int,input().split()))\nn=len(a)\nprint(sum(1 for i in range(n) if 2*i+1>=n))",
+      "cases": [
+        {
+          "input": [
+            "8 4 12 2 6"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "9"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "1 2"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "1 2 3 4 5 6 7"
+          ],
+          "expected": "4"
+        }
+      ],
+      "hint": "A node with no left child has no children in a complete tree.",
+      "complexity": "O(n) counting traversal; ceil(n/2) is O(1) after reading."
+    },
+    {
+      "id": "trees-medium",
+      "topic": "trees",
+      "difficulty": "Medium",
+      "title": "Preorder traversal",
+      "prompt": "Read 1–100 integers as a complete binary tree in level order. Print preorder traversal separated by spaces.",
+      "solution": "a=list(map(int,input().split()))\nout=[]\ndef visit(i):\n    if i>=len(a): return\n    out.append(a[i])\n    visit(2*i+1)\n    visit(2*i+2)\nvisit(0)\nprint(*out)",
+      "cases": [
+        {
+          "input": [
+            "8 4 12 2 6"
+          ],
+          "expected": "8 4 2 6 12"
+        },
+        {
+          "input": [
+            "9"
+          ],
+          "expected": "9"
+        },
+        {
+          "input": [
+            "1 2 3"
+          ],
+          "expected": "1 2 3"
+        },
+        {
+          "input": [
+            "5 4 3 2"
+          ],
+          "expected": "5 4 2 3"
+        }
+      ],
+      "hint": "Visit root before recursing to both children.",
+      "complexity": "O(n) time, O(h) recursion space excluding result."
+    },
+    {
+      "id": "trees-hard",
+      "topic": "trees",
+      "difficulty": "Hard",
+      "title": "Maximum root-to-leaf sum",
+      "prompt": "Read 1–100 integers in level order as a complete binary tree. Print the maximum sum along any path from root to a leaf. Values may be negative.",
+      "solution": "a=list(map(int,input().split()))\ndef best(i):\n    left=2*i+1\n    right=left+1\n    if left>=len(a): return a[i]\n    if right>=len(a): return a[i]+best(left)\n    return a[i]+max(best(left),best(right))\nprint(best(0))",
+      "cases": [
+        {
+          "input": [
+            "8 4 12 2 6"
+          ],
+          "expected": "20"
+        },
+        {
+          "input": [
+            "-5 -8 -3"
+          ],
+          "expected": "-8"
+        },
+        {
+          "input": [
+            "7"
+          ],
+          "expected": "7"
+        },
+        {
+          "input": [
+            "1 2 3 100"
+          ],
+          "expected": "103"
+        }
+      ],
+      "hint": "A leaf returns its value. For internal nodes add the best existing child path.",
+      "complexity": "O(n) time, O(h) recursion space."
+    },
+    {
+      "id": "graphs-easy",
+      "topic": "graphs",
+      "difficulty": "Easy",
+      "title": "Degree of vertex zero",
+      "prompt": "Read n (1–30), m (0–30), then m lines of distinct undirected edges u v, vertices 0 through n-1, no self-loops. Print the degree of vertex 0.",
+      "solution": "n=int(input())\nm=int(input())\ng=[[] for i in range(n)]\nfor i in range(m):\n    u,v=map(int,input().split())\n    g[u].append(v)\n    g[v].append(u)\nprint(len(g[0]))",
+      "cases": [
+        {
+          "input": [
+            "4",
+            "3",
+            "0 1",
+            "0 2",
+            "2 3"
+          ],
+          "expected": "2"
+        },
+        {
+          "input": [
+            "1",
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "4",
+            "1",
+            "1 2"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "3",
+            "2",
+            "0 1",
+            "1 2"
+          ],
+          "expected": "1"
+        }
+      ],
+      "hint": "Each edge touching 0 contributes one.",
+      "complexity": "O(V+E) with adjacency construction."
+    },
+    {
+      "id": "graphs-medium",
+      "topic": "graphs",
+      "difficulty": "Medium",
+      "title": "Reachable vertices",
+      "prompt": "Read n (1–30), m (0–30), then m undirected edges u v, vertices 0 through n-1. Print the number of vertices reachable from 0, including 0.",
+      "solution": "n=int(input())\nm=int(input())\ng=[[] for i in range(n)]\nfor i in range(m):\n    u,v=map(int,input().split())\n    g[u].append(v)\n    g[v].append(u)\nseen={0}\nstack=[0]\nwhile stack:\n    v=stack.pop()\n    for u in g[v]:\n        if u not in seen:\n            seen.add(u)\n            stack.append(u)\nprint(len(seen))",
+      "cases": [
+        {
+          "input": [
+            "4",
+            "2",
+            "0 1",
+            "1 2"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "1",
+            "0"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "3",
+            "1",
+            "1 2"
+          ],
+          "expected": "1"
+        },
+        {
+          "input": [
+            "3",
+            "3",
+            "0 1",
+            "1 2",
+            "2 0"
+          ],
+          "expected": "3"
+        }
+      ],
+      "hint": "Use DFS with a visited set.",
+      "complexity": "O(V+E) time and O(V) traversal space."
+    },
+    {
+      "id": "graphs-hard",
+      "topic": "graphs",
+      "difficulty": "Hard",
+      "title": "Shortest path in unweighted graph",
+      "prompt": "Read n (1–30), m (0–30), then m undirected edges u v, then target t. Vertices are 0 through n-1. Print shortest distance from 0 to t, or -1 if unreachable.",
+      "solution": "n=int(input())\nm=int(input())\ng=[[] for i in range(n)]\nfor i in range(m):\n    u,v=map(int,input().split())\n    g[u].append(v)\n    g[v].append(u)\nfrom collections import deque\nt=int(input())\ndist=[-1]*n\ndist[0]=0\nq=deque([0])\nwhile q:\n    v=q.popleft()\n    for u in g[v]:\n        if dist[u]==-1:\n            dist[u]=dist[v]+1\n            q.append(u)\nprint(dist[t])",
+      "cases": [
+        {
+          "input": [
+            "4",
+            "3",
+            "0 1",
+            "1 2",
+            "2 3",
+            "3"
+          ],
+          "expected": "3"
+        },
+        {
+          "input": [
+            "4",
+            "1",
+            "0 1",
+            "3"
+          ],
+          "expected": "-1"
+        },
+        {
+          "input": [
+            "1",
+            "0",
+            "0"
+          ],
+          "expected": "0"
+        },
+        {
+          "input": [
+            "3",
+            "3",
+            "0 1",
+            "1 2",
+            "0 2",
+            "2"
+          ],
+          "expected": "1"
+        }
+      ],
+      "hint": "BFS gives the shortest number of edges in an unweighted graph.",
+      "complexity": "O(V+E) time; O(V) traversal space."
+    }
+  ]
+}

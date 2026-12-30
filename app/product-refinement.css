@@ -1,0 +1,57 @@
+/* Preserve existing brand tokens; use calm high-contrast learning surfaces. */
+.lt-explore{min-height:100vh;overflow:auto}
+.lt-explore .entry-nav nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.lt-explore-main{width:min(1200px,94%);margin:0 auto;padding:30px 0 60px;display:grid;gap:42px;color:var(--lt-tone-f4e8fd,#f4e8fd)}
+.lt-explore-hero{padding:clamp(24px,5vw,60px);border:1px solid var(--lt-tone-3a324e,#3a324e);border-radius:20px;background:var(--lt-tone-211b30,#211b30)}
+.lt-explore-hero h1{font-size:clamp(32px,5vw,58px);line-height:1.1;margin:14px 0}
+.lt-explore-main p,.lt-explore-main li{font-size:16px;line-height:1.65;color:var(--lt-tone-b8a5c8,#d7cce0)}
+.lt-explore-main h2{font-size:25px;margin:0 0 12px}.lt-explore-main h3{font-size:19px;margin:0 0 8px}
+.lt-explore-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px}
+.lt-explore-grid .student-card,.lt-explore-roadmap details,.lt-access-note{background:var(--lt-tone-211b30,#211b30);border:1px solid var(--lt-tone-3a324e,#3a324e);padding:20px;border-radius:12px}
+.lt-explore-roadmap{display:grid;gap:9px}.lt-explore-roadmap summary{display:flex;gap:14px;align-items:center;cursor:pointer}.lt-explore-roadmap summary div{flex:1}.lt-explore-roadmap summary strong,.lt-explore-roadmap summary small{display:block}.lt-explore-roadmap summary small{margin-top:5px;font-size:14px;color:var(--lt-tone-b8a5c8,#b8a5c8)}
+.lt-explore-number{font-size:17px;font-weight:700;color:var(--lt-tone-b8a5c8,#dbb2f2)}.lt-access-note{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.lt-access-note div{flex:1;min-width:200px}
+.lt-explore-main pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.student-shell .course-module-head strong{font-size:18px;line-height:1.4}
+.student-shell .course-module-head small{font-size:15px;line-height:1.5;display:block;margin:4px 0}
+.student-shell .course-module-head .course-description{font-size:14px;color:var(--muted);font-weight:400}
+.student-shell .course-module-head{min-height:88px}
+.student-shell .course-module-body p{font-size:16px;line-height:1.65}
+.student-shell.student-shell .studio-workspace,.student-shell.student-shell .studio-workspace:has(.tutor-open),.student-shell.student-shell .studio-workspace:has(.tutor-open.tutor-wide){display:block!important}
+.student-shell.student-shell .studio-workspace :is(.new-code-workspace,.test-workspace),.student-shell.student-shell .studio-workspace:not(:has(.tutor-open)) :is(.new-code-workspace,.test-workspace){display:grid!important;grid-template-columns:minmax(250px,0.78fr) minmax(380px,1.55fr)!important;align-items:start;gap:16px}
+.student-shell.student-shell .studio-workspace .studio-editor{height:clamp(310px,43vh,520px)!important;min-height:250px;resize:vertical;overflow:hidden}
+.student-shell.student-shell .studio-workspace :is(.test-question,.question-side){padding:20px!important}
+.student-shell.student-shell .studio-workspace :is(.test-question,.question-side) h2{font-size:21px!important}
+.student-shell.student-shell .studio-workspace :is(.test-question,.question-side) p{font-size:16px!important;line-height:1.65}
+.student-shell.student-shell .studio-workspace :is(.test-console,.code-console) pre{max-height:260px;min-height:68px;resize:vertical;overflow:auto}
+.student-shell.student-shell .studio-workspace .studio-tutor:not(.tutor-open){position:static!important;margin:10px 0 0;display:flex;justify-content:flex-end}
+.student-shell.student-shell .studio-workspace .studio-tutor.tutor-open{position:fixed!important;inset:75px 14px 14px auto!important;max-width:min(490px,calc(100vw - 28px));width:490px!important;z-index:1000;overflow:auto;filter:drop-shadow(0 14px 32px #0009)}
+.student-shell.student-shell .studio-workspace .studio-tutor.tutor-wide{width:700px!important;max-width:calc(100vw - 28px)}
+.student-shell .studio-tutor .smart-tutor-panel{background:var(--surface,#211b30)!important;max-height:100%;overflow:auto}
+.student-shell .tutor-conversation{min-height:150px;max-height:42vh;overflow:auto}
+.lt-editor-controls{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 7px;align-items:center}
+.lt-editor-controls button{font-size:13px;padding:5px 9px}
+.lt-editor-wrap.lt-editor-expanded{position:fixed;inset:65px 12px 12px;z-index:1100;background:var(--surface,#211b30);padding:15px;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column}
+.lt-editor-wrap.lt-editor-expanded .studio-editor{height:auto!important;flex:1;min-height:0}
+.lt-console-tabs{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}.lt-console-tabs button{font-size:13px;padding:7px 10px}.lt-console-tabs button[aria-pressed=true]{border-color:var(--accent);color:var(--ink);background:var(--surface2)}
+.lt-tutor-actions{display:flex;gap:7px;flex-wrap:wrap;padding:6px 0}.lt-tutor-actions button{font-size:13px;padding:6px}
+.student-shell .course-module button:focus-visible,.student-shell button:focus-visible,.student-shell a:focus-visible{outline:2px solid var(--accent,#c49cf4);outline-offset:3px}
+@media(max-width:900px){.student-shell.student-shell .studio-workspace :is(.new-code-workspace,.test-workspace),.student-shell.student-shell .studio-workspace:not(:has(.tutor-open)) :is(.new-code-workspace,.test-workspace){grid-template-columns:minmax(0,1fr)!important}.student-shell.student-shell .studio-workspace .studio-editor{height:350px!important}.lt-explore .entry-nav nav{gap:9px}}
+@media(prefers-reduced-motion:reduce){.student-shell *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* Large-screen learning studio: text first, compact actions, wide editor and output. */
+.student-shell .student-main{max-width:1500px}
+.student-shell .focused-main.focused-practice,.student-shell .focused-main,.student-shell .course-main{width:min(1440px,calc(100% - 48px));max-width:none}
+.student-shell .focused-heading h1,.student-shell .student-heading h1{font-size:clamp(28px,2.5vw,38px);color:#fff;line-height:1.22;letter-spacing:-.03em}
+.student-shell .focused-card h2,.student-shell .test-question h2,.student-shell .course-module-head strong{color:#f6efff;font-weight:750}
+.student-shell .focused-card p,.student-shell .focused-explanation,.student-shell .test-question p{color:#ded6e8;line-height:1.7;font-size:16px}
+.student-shell .focused-tabs button{min-height:46px;font-size:15px}
+.student-shell .course-module-head .course-description,.student-shell .course-module-head small{color:#cfc1dc}
+.student-shell .studio-workspace :is(.test-question,.question-side){background:#201a2d!important}
+.student-shell .studio-workspace .studio-editor{height:clamp(240px,34vh,400px)!important;min-height:220px}
+.student-shell .studio-workspace :is(.test-console,.code-console){margin-top:10px}
+.student-shell .studio-workspace :is(.test-console,.code-console) pre{font-size:15px;min-height:76px;max-height:200px}
+.student-shell .lt-console-tabs button{font-weight:650;font-size:14px;min-height:35px}
+.student-shell .quiz-code,.student-shell .test-expected,.student-shell .learn-output{font-size:15px;line-height:1.65}
+.student-shell .studio-tutor.tutor-open{width:min(540px,calc(100vw - 28px))!important}
+.student-shell .smart-tutor-panel textarea{min-height:100px;font-size:16px}
+.student-shell .smart-tutor-panel .tutor-conversation{min-height:170px;max-height:45vh}
+@media(max-width:900px){.student-shell .focused-main,.student-shell .course-main,.student-shell .focused-main.focused-practice{width:calc(100% - 24px)}.student-shell .studio-workspace .studio-editor{height:330px!important}}

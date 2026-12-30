@@ -1,0 +1,906 @@
+[
+  {
+    "id": "tcs-1",
+    "track": "tcs",
+    "title": "Campus shuttle fares",
+    "difficulty": "Easy",
+    "topic": "Arithmetic",
+    "lesson": "arithmetic",
+    "prompt": "Read two integers: full-fare passengers and student passengers (0–1000 each). A full fare costs 40 and a student fare costs 25. Print the total fare.",
+    "solution": "a,b=map(int,input().split())\nprint(a*40+b*25)",
+    "cases": [
+      {
+        "input": [
+          "3 4"
+        ],
+        "expected": "220"
+      },
+      {
+        "input": [
+          "0 5"
+        ],
+        "expected": "125"
+      },
+      {
+        "input": [
+          "12 0"
+        ],
+        "expected": "480"
+      },
+      {
+        "input": [
+          "100 100"
+        ],
+        "expected": "6500"
+      }
+    ]
+  },
+  {
+    "id": "tcs-2",
+    "track": "tcs",
+    "title": "Water tank refill",
+    "difficulty": "Easy",
+    "topic": "Conditionals",
+    "lesson": "if",
+    "prompt": "Read capacity and current water in litres (0 ≤ current ≤ capacity ≤ 10000). Print the litres required to fill the tank, then print FULL if none are required or REFILL otherwise.",
+    "solution": "c,w=map(int,input().split())\nprint(c-w)\nif c==w:\n    print(\"FULL\")\nelse:\n    print(\"REFILL\")",
+    "cases": [
+      {
+        "input": [
+          "60 45"
+        ],
+        "expected": "15\nREFILL"
+      },
+      {
+        "input": [
+          "20 20"
+        ],
+        "expected": "0\nFULL"
+      },
+      {
+        "input": [
+          "50 0"
+        ],
+        "expected": "50\nREFILL"
+      },
+      {
+        "input": [
+          "0 0"
+        ],
+        "expected": "0\nFULL"
+      }
+    ]
+  },
+  {
+    "id": "tcs-3",
+    "track": "tcs",
+    "title": "Digit checksum",
+    "difficulty": "Medium",
+    "topic": "While loops",
+    "lesson": "extended-1",
+    "prompt": "Read a nonnegative integer n ≤ 100000. Print the sum of its decimal digits that are even. Treat zero as an even digit contributing 0.",
+    "solution": "n=int(input())\ns=0\nwhile n>0:\n    d=n%10\n    if d%2==0:\n        s+=d\n    n//=10\nprint(s)",
+    "cases": [
+      {
+        "input": [
+          "28346"
+        ],
+        "expected": "20"
+      },
+      {
+        "input": [
+          "135"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "0"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "8002"
+        ],
+        "expected": "10"
+      }
+    ]
+  },
+  {
+    "id": "tcs-4",
+    "track": "tcs",
+    "title": "Warehouse balance",
+    "difficulty": "Medium",
+    "topic": "Loops",
+    "lesson": "extended-17",
+    "prompt": "Read n (1–50), then n signed integer stock changes on the next line. Starting at 0, calculate the running stock. Print the maximum balance reached, including the starting balance of 0.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\ns=0\nbest=0\nfor v in a:\n    s+=v\n    best=max(best,s)\nprint(best)",
+    "cases": [
+      {
+        "input": [
+          "5",
+          "3 -2 6 -8 4"
+        ],
+        "expected": "7"
+      },
+      {
+        "input": [
+          "3",
+          "-2 -3 -1"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "1",
+          "8"
+        ],
+        "expected": "8"
+      },
+      {
+        "input": [
+          "4",
+          "4 -4 5 -1"
+        ],
+        "expected": "5"
+      }
+    ]
+  },
+  {
+    "id": "tcs-5",
+    "track": "tcs",
+    "title": "Closest delivery pair",
+    "difficulty": "Hard",
+    "topic": "Lists and nested loops",
+    "lesson": "nested-for",
+    "prompt": "Read n (2–40), then n integer delivery weights (0–10000). Print the smallest absolute difference between weights at two distinct positions. Equal weights are allowed.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\nbest=abs(a[0]-a[1])\nfor i in range(n):\n    for j in range(i+1,n):\n        best=min(best,abs(a[i]-a[j]))\nprint(best)",
+    "cases": [
+      {
+        "input": [
+          "5",
+          "11 4 18 5 30"
+        ],
+        "expected": "1"
+      },
+      {
+        "input": [
+          "4",
+          "7 7 12 0"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "2",
+          "1 99"
+        ],
+        "expected": "98"
+      },
+      {
+        "input": [
+          "3",
+          "0 5 10"
+        ],
+        "expected": "5"
+      }
+    ]
+  },
+  {
+    "id": "tcs-6",
+    "track": "tcs",
+    "title": "Longest positive streak",
+    "difficulty": "Hard",
+    "topic": "Arrays and counters",
+    "lesson": "extended-17",
+    "prompt": "Read n (1–50), then n signed integers. Print the length of the longest consecutive run of strictly positive values; print 0 if none.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\ncur=0\nbest=0\nfor x in a:\n    if x>0:\n        cur+=1\n        best=max(best,cur)\n    else:\n        cur=0\nprint(best)",
+    "cases": [
+      {
+        "input": [
+          "8",
+          "2 3 0 9 4 1 -1 6"
+        ],
+        "expected": "3"
+      },
+      {
+        "input": [
+          "4",
+          "0 -1 -2 0"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "3",
+          "1 2 3"
+        ],
+        "expected": "3"
+      },
+      {
+        "input": [
+          "1",
+          "8"
+        ],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "infosys-1",
+    "track": "infosys",
+    "title": "Digit parity",
+    "difficulty": "Easy",
+    "topic": "Operators",
+    "lesson": "arithmetic",
+    "prompt": "Read a nonnegative integer n ≤ 100000. Print EVEN if its last decimal digit is even, otherwise ODD.",
+    "solution": "n=int(input())\nif n%2==0:\n    print(\"EVEN\")\nelse:\n    print(\"ODD\")",
+    "cases": [
+      {
+        "input": [
+          "120"
+        ],
+        "expected": "EVEN"
+      },
+      {
+        "input": [
+          "43"
+        ],
+        "expected": "ODD"
+      },
+      {
+        "input": [
+          "0"
+        ],
+        "expected": "EVEN"
+      },
+      {
+        "input": [
+          "99999"
+        ],
+        "expected": "ODD"
+      }
+    ]
+  },
+  {
+    "id": "infosys-2",
+    "track": "infosys",
+    "title": "Event badge code",
+    "difficulty": "Easy",
+    "topic": "Strings",
+    "lesson": "extended-12",
+    "prompt": "Read a single nonempty lowercase word (1–30 characters). Print its first character, then its last character, then its length, each on a separate line.",
+    "solution": "s=input()\nprint(s[0])\nprint(s[-1])\nprint(len(s))",
+    "cases": [
+      {
+        "input": [
+          "campus"
+        ],
+        "expected": "c\ns\n6"
+      },
+      {
+        "input": [
+          "a"
+        ],
+        "expected": "a\na\n1"
+      },
+      {
+        "input": [
+          "python"
+        ],
+        "expected": "p\nn\n6"
+      },
+      {
+        "input": [
+          "level"
+        ],
+        "expected": "l\nl\n5"
+      }
+    ]
+  },
+  {
+    "id": "infosys-3",
+    "track": "infosys",
+    "title": "Mirror ticket",
+    "difficulty": "Medium",
+    "topic": "Strings",
+    "lesson": "extended-14",
+    "prompt": "Read one string of 1–30 lowercase letters. Print YES if it reads the same forwards and backwards, otherwise NO.",
+    "solution": "s=input()\nprint(\"YES\" if s==s[::-1] else \"NO\")",
+    "cases": [
+      {
+        "input": [
+          "level"
+        ],
+        "expected": "YES"
+      },
+      {
+        "input": [
+          "loop"
+        ],
+        "expected": "NO"
+      },
+      {
+        "input": [
+          "a"
+        ],
+        "expected": "YES"
+      },
+      {
+        "input": [
+          "abca"
+        ],
+        "expected": "NO"
+      }
+    ]
+  },
+  {
+    "id": "infosys-4",
+    "track": "infosys",
+    "title": "Number of shared multiples",
+    "difficulty": "Medium",
+    "topic": "Loops",
+    "lesson": "for",
+    "prompt": "Read positive integers n, a and b (1–500). Count integers from 1 to n inclusive divisible by both a and b. Print the count.",
+    "solution": "n,a,b=map(int,input().split())\nc=0\nfor i in range(1,n+1):\n    if i%a==0 and i%b==0:\n        c+=1\nprint(c)",
+    "cases": [
+      {
+        "input": [
+          "40 3 4"
+        ],
+        "expected": "3"
+      },
+      {
+        "input": [
+          "5 7 8"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "10 2 2"
+        ],
+        "expected": "5"
+      },
+      {
+        "input": [
+          "12 1 1"
+        ],
+        "expected": "12"
+      }
+    ]
+  },
+  {
+    "id": "infosys-5",
+    "track": "infosys",
+    "title": "First unique character",
+    "difficulty": "Hard",
+    "topic": "Strings and dictionaries",
+    "lesson": "extended-13",
+    "prompt": "Read a word of 1–100 lowercase letters. Print the first character occurring exactly once. If every character repeats, print NONE.",
+    "solution": "s=input()\ncounts={}\nfor c in s:\n    counts[c]=counts.get(c,0)+1\nans=\"NONE\"\nfor c in s:\n    if counts[c]==1:\n        ans=c\n        break\nprint(ans)",
+    "cases": [
+      {
+        "input": [
+          "swiss"
+        ],
+        "expected": "w"
+      },
+      {
+        "input": [
+          "aabb"
+        ],
+        "expected": "NONE"
+      },
+      {
+        "input": [
+          "z"
+        ],
+        "expected": "z"
+      },
+      {
+        "input": [
+          "aabccde"
+        ],
+        "expected": "b"
+      }
+    ]
+  },
+  {
+    "id": "infosys-6",
+    "track": "infosys",
+    "title": "Balanced split",
+    "difficulty": "Hard",
+    "topic": "Lists and running totals",
+    "lesson": "extended-17",
+    "prompt": "Read n (2–50), then n signed integers. Count split positions after the first through penultimate elements where the sum on the left equals the sum on the right. Print the count.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\ntotal=sum(a)\nleft=0\nc=0\nfor i in range(n-1):\n    left+=a[i]\n    if left==total-left:\n        c+=1\nprint(c)",
+    "cases": [
+      {
+        "input": [
+          "5",
+          "1 -1 0 1 -1"
+        ],
+        "expected": "2"
+      },
+      {
+        "input": [
+          "2",
+          "2 2"
+        ],
+        "expected": "1"
+      },
+      {
+        "input": [
+          "3",
+          "1 2 4"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "4",
+          "0 0 0 0"
+        ],
+        "expected": "3"
+      }
+    ]
+  },
+  {
+    "id": "wipro-1",
+    "track": "wipro",
+    "title": "Battery percentage",
+    "difficulty": "Easy",
+    "topic": "Arithmetic",
+    "lesson": "arithmetic",
+    "prompt": "Read energy used and capacity as integers (0 ≤ used ≤ capacity, 1 ≤ capacity ≤ 1000). Print the remaining percentage rounded down to a whole integer.",
+    "solution": "u,c=map(int,input().split())\nprint((c-u)*100//c)",
+    "cases": [
+      {
+        "input": [
+          "20 80"
+        ],
+        "expected": "75"
+      },
+      {
+        "input": [
+          "1 3"
+        ],
+        "expected": "66"
+      },
+      {
+        "input": [
+          "0 50"
+        ],
+        "expected": "100"
+      },
+      {
+        "input": [
+          "100 100"
+        ],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "wipro-2",
+    "track": "wipro",
+    "title": "Parcel category",
+    "difficulty": "Easy",
+    "topic": "Conditionals",
+    "lesson": "elif",
+    "prompt": "Read a positive parcel weight in grams. Print LIGHT for weight ≤500, STANDARD for 501–2000, otherwise HEAVY.",
+    "solution": "w=int(input())\nif w<=500:\n    print(\"LIGHT\")\nelif w<=2000:\n    print(\"STANDARD\")\nelse:\n    print(\"HEAVY\")",
+    "cases": [
+      {
+        "input": [
+          "500"
+        ],
+        "expected": "LIGHT"
+      },
+      {
+        "input": [
+          "501"
+        ],
+        "expected": "STANDARD"
+      },
+      {
+        "input": [
+          "2000"
+        ],
+        "expected": "STANDARD"
+      },
+      {
+        "input": [
+          "2001"
+        ],
+        "expected": "HEAVY"
+      }
+    ]
+  },
+  {
+    "id": "wipro-3",
+    "track": "wipro",
+    "title": "Divisor tally",
+    "difficulty": "Medium",
+    "topic": "Loops",
+    "lesson": "for",
+    "prompt": "Read a positive integer n ≤ 5000. Print the number of positive divisors of n, including 1 and n.",
+    "solution": "n=int(input())\nc=0\nfor i in range(1,n+1):\n    if n%i==0:\n        c+=1\nprint(c)",
+    "cases": [
+      {
+        "input": [
+          "12"
+        ],
+        "expected": "6"
+      },
+      {
+        "input": [
+          "1"
+        ],
+        "expected": "1"
+      },
+      {
+        "input": [
+          "13"
+        ],
+        "expected": "2"
+      },
+      {
+        "input": [
+          "36"
+        ],
+        "expected": "9"
+      }
+    ]
+  },
+  {
+    "id": "wipro-4",
+    "track": "wipro",
+    "title": "Alternating sum",
+    "difficulty": "Medium",
+    "topic": "Lists and loops",
+    "lesson": "for",
+    "prompt": "Read n (1–50), then n signed integers. Add the first value, subtract the second, add the third, and continue alternating signs. Print the result.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\ns=0\nfor i in range(n):\n    if i%2==0:\n        s+=a[i]\n    else:\n        s-=a[i]\nprint(s)",
+    "cases": [
+      {
+        "input": [
+          "5",
+          "4 2 8 3 1"
+        ],
+        "expected": "8"
+      },
+      {
+        "input": [
+          "1",
+          "-7"
+        ],
+        "expected": "-7"
+      },
+      {
+        "input": [
+          "4",
+          "0 -1 0 -3"
+        ],
+        "expected": "4"
+      },
+      {
+        "input": [
+          "2",
+          "8 8"
+        ],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "wipro-5",
+    "track": "wipro",
+    "title": "Second distinct highest",
+    "difficulty": "Hard",
+    "topic": "Lists and sets",
+    "lesson": "extended-16",
+    "prompt": "Read n (1–50), then n integers. Print the second largest distinct integer. If there is only one distinct value, print NONE.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\nb=sorted(set(a))\nif len(b)<2:\n    print(\"NONE\")\nelse:\n    print(b[-2])",
+    "cases": [
+      {
+        "input": [
+          "6",
+          "8 8 2 7 7 3"
+        ],
+        "expected": "7"
+      },
+      {
+        "input": [
+          "3",
+          "4 4 4"
+        ],
+        "expected": "NONE"
+      },
+      {
+        "input": [
+          "3",
+          "-9 -4 -8"
+        ],
+        "expected": "-8"
+      },
+      {
+        "input": [
+          "2",
+          "5 10"
+        ],
+        "expected": "5"
+      }
+    ]
+  },
+  {
+    "id": "wipro-6",
+    "track": "wipro",
+    "title": "Common stock codes",
+    "difficulty": "Hard",
+    "topic": "Sets",
+    "lesson": "extended-21",
+    "prompt": "Read two nonempty lines of space-separated integer stock codes (at most 40 per line). Print the distinct codes appearing on both lines in increasing order, separated by a single space. Print NONE if there is no common code.",
+    "solution": "a=set(map(int,input().split()))\nb=set(map(int,input().split()))\nc=sorted(a&b)\nif c:\n    print(*c)\nelse:\n    print(\"NONE\")",
+    "cases": [
+      {
+        "input": [
+          "1 2 2 5",
+          "2 5 8"
+        ],
+        "expected": "2 5"
+      },
+      {
+        "input": [
+          "1 3",
+          "2 4"
+        ],
+        "expected": "NONE"
+      },
+      {
+        "input": [
+          "-1 0",
+          "0 -1"
+        ],
+        "expected": "-1 0"
+      },
+      {
+        "input": [
+          "6",
+          "6"
+        ],
+        "expected": "6"
+      }
+    ]
+  },
+  {
+    "id": "accenture-1",
+    "track": "accenture",
+    "title": "Desk allocation",
+    "difficulty": "Easy",
+    "topic": "Arithmetic",
+    "lesson": "arithmetic",
+    "prompt": "Read two positive integers, employees and seats per desk (≤1000). Print the minimum number of desks needed.",
+    "solution": "a,b=map(int,input().split())\nprint((a+b-1)//b)",
+    "cases": [
+      {
+        "input": [
+          "17 4"
+        ],
+        "expected": "5"
+      },
+      {
+        "input": [
+          "8 4"
+        ],
+        "expected": "2"
+      },
+      {
+        "input": [
+          "1 5"
+        ],
+        "expected": "1"
+      },
+      {
+        "input": [
+          "100 1"
+        ],
+        "expected": "100"
+      }
+    ]
+  },
+  {
+    "id": "accenture-2",
+    "track": "accenture",
+    "title": "Discount eligibility",
+    "difficulty": "Easy",
+    "topic": "Conditionals",
+    "lesson": "if",
+    "prompt": "Read a purchase amount in whole rupees (0–100000). If it is at least 1000, subtract 10 percent rounded down; otherwise charge the full amount. Print the final amount.",
+    "solution": "a=int(input())\nif a>=1000:\n    a-=a//10\nprint(a)",
+    "cases": [
+      {
+        "input": [
+          "1001"
+        ],
+        "expected": "901"
+      },
+      {
+        "input": [
+          "999"
+        ],
+        "expected": "999"
+      },
+      {
+        "input": [
+          "1000"
+        ],
+        "expected": "900"
+      },
+      {
+        "input": [
+          "0"
+        ],
+        "expected": "0"
+      }
+    ]
+  },
+  {
+    "id": "accenture-3",
+    "track": "accenture",
+    "title": "Vowel audit",
+    "difficulty": "Medium",
+    "topic": "Strings and loops",
+    "lesson": "extended-13",
+    "prompt": "Read a nonempty lowercase word (1–100 letters). Count the vowels a, e, i, o and u. Print the total count.",
+    "solution": "s=input()\nc=0\nfor ch in s:\n    if ch in \"aeiou\":\n        c+=1\nprint(c)",
+    "cases": [
+      {
+        "input": [
+          "analytics"
+        ],
+        "expected": "3"
+      },
+      {
+        "input": [
+          "rhythm"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "a"
+        ],
+        "expected": "1"
+      },
+      {
+        "input": [
+          "aeiou"
+        ],
+        "expected": "5"
+      }
+    ]
+  },
+  {
+    "id": "accenture-4",
+    "track": "accenture",
+    "title": "Daily expense alert",
+    "difficulty": "Medium",
+    "topic": "Loops and conditionals",
+    "lesson": "for",
+    "prompt": "Read n and budget (1≤n≤50, 0≤budget≤10000), then n nonnegative daily expenses. Print the first 1-based day on which cumulative expenses strictly exceed the budget, or 0 if they never do.",
+    "solution": "n,b=map(int,input().split())\na=list(map(int,input().split()))\ns=0\nans=0\nfor i in range(n):\n    s+=a[i]\n    if s>b:\n        ans=i+1\n        break\nprint(ans)",
+    "cases": [
+      {
+        "input": [
+          "5 100",
+          "10 30 60 1 20"
+        ],
+        "expected": "4"
+      },
+      {
+        "input": [
+          "3 10",
+          "1 2 7"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "3 0",
+          "0 2 0"
+        ],
+        "expected": "2"
+      },
+      {
+        "input": [
+          "1 4",
+          "5"
+        ],
+        "expected": "1"
+      }
+    ]
+  },
+  {
+    "id": "accenture-5",
+    "track": "accenture",
+    "title": "Frequency champion",
+    "difficulty": "Hard",
+    "topic": "Dictionaries",
+    "lesson": "extended-24",
+    "prompt": "Read n (1–50), then n integers. Print the integer occurring most often. If tied, print the smallest of the tied integers.",
+    "solution": "n=int(input())\na=list(map(int,input().split()))\nd={}\nfor x in a:\n    d[x]=d.get(x,0)+1\nbest=min(d)\nfor x in d:\n    if d[x]>d[best] or (d[x]==d[best] and x<best):\n        best=x\nprint(best)",
+    "cases": [
+      {
+        "input": [
+          "7",
+          "2 4 2 4 4 9 2"
+        ],
+        "expected": "2"
+      },
+      {
+        "input": [
+          "4",
+          "-1 -1 0 0"
+        ],
+        "expected": "-1"
+      },
+      {
+        "input": [
+          "1",
+          "7"
+        ],
+        "expected": "7"
+      },
+      {
+        "input": [
+          "5",
+          "1 2 2 3 3"
+        ],
+        "expected": "2"
+      }
+    ]
+  },
+  {
+    "id": "accenture-6",
+    "track": "accenture",
+    "title": "Pair target count",
+    "difficulty": "Hard",
+    "topic": "Arrays and nested loops",
+    "lesson": "nested-for",
+    "prompt": "Read n and target (2≤n≤40), then n integers. Count pairs of distinct positions i<j whose values sum to target. Print the number of pairs; duplicate values at different positions count separately.",
+    "solution": "n,t=map(int,input().split())\na=list(map(int,input().split()))\nc=0\nfor i in range(n):\n    for j in range(i+1,n):\n        if a[i]+a[j]==t:\n            c+=1\nprint(c)",
+    "cases": [
+      {
+        "input": [
+          "5 6",
+          "1 5 3 3 5"
+        ],
+        "expected": "3"
+      },
+      {
+        "input": [
+          "4 0",
+          "0 0 0 0"
+        ],
+        "expected": "6"
+      },
+      {
+        "input": [
+          "3 100",
+          "1 2 3"
+        ],
+        "expected": "0"
+      },
+      {
+        "input": [
+          "4 -1",
+          "-3 2 0 -1"
+        ],
+        "expected": "2"
+      }
+    ]
+  }
+]

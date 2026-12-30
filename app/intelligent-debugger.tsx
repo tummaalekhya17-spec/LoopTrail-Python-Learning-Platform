@@ -1,0 +1,8 @@
+"use client";
+import {Bug,Lightbulb} from "lucide-react";
+import {diagnose,type DebugResult} from "./debugger-engine";
+export default function IntelligentDebugger({code,result,expected,lessonId}:{code:string;result?:DebugResult|null;expected?:string;lessonId?:string}){
+ if(!result||result.ok)return null;
+ const d=diagnose(code,result,expected),lines=code.split("\n"),start=d.line?Math.max(0,d.line-2):0,end=d.line?Math.min(lines.length,d.line+1):0;
+ return <details className="lt-debug-panel" open><summary><Bug size={18}/><strong>Intelligent Debugger</strong><span>{d.category}</span></summary><div className="lt-debug-content"><h3>{d.title}{d.line?" · Code line "+d.line:""}</h3><p>{d.why}</p>{d.line&&<div className="lt-debug-lines" aria-label="Relevant source lines">{lines.slice(start,end).map((line,i)=><div key={i} className={start+i+1===d.line?"fault":""}><span>{start+i+1}</span><code>{line||" "}</code></div>)}</div>}{d.diff&&<div className="lt-debug-diff"><strong>First difference · output line {d.diff.line}</strong><div><section><span>Expected</span><pre>{d.diff.expected===undefined?"(No line)":JSON.stringify(d.diff.expected)}</pre></section><section><span>Actual</span><pre>{d.diff.actual===undefined?"(No line)":JSON.stringify(d.diff.actual)}</pre></section></div></div>}<div className="lt-debug-hint"><Lightbulb size={18}/><div><strong>Try this next</strong><p>{d.hint}</p></div></div>{lessonId&&<a className="student-secondary" href={"/learn?lesson="+encodeURIComponent(lessonId)}>Review related lesson</a>}<small>Explanations use actual checker feedback and local rules. Logic hints are suggestions, not guaranteed fixes.</small></div></details>
+}

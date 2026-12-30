@@ -1,0 +1,5 @@
+import {requireLearningUser} from "../chatgpt-auth";
+import StudentShell from "../student-shell";
+import TutorPanel from "../tutor-panel";
+export const dynamic="force-dynamic";
+export default async function Tutor(){const user=await requireLearningUser("/tutor");return <StudentShell active="tutor" title="Python Tutor" name={user.displayName}><main className="student-main lt-placement"><div className="lt-place-header"><div><h1>Python Tutor</h1><p>Ask a Python concept, paste code or an error message, or request a hint. This is course-based assistance, not unlimited generative AI.</p></div></div><TutorPanel context={{topic:"Python programming"}} initialOpen/><section className="student-card"><h2>How to get helpful answers</h2><p>Include the problem statement, your attempted code and any exact error or actual output. You can attach a screenshot; extraction depends on browser support. Voice input uses the browser speech service and may need internet access.</p></section></main></StudentShell>}

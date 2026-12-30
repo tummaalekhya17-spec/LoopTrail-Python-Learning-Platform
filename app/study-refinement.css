@@ -1,0 +1,25 @@
+/* Scoped to learning views; landing entry and animation are unchanged. */
+.student-shell .lt-study-stack{display:grid;gap:16px;margin:16px 0}
+.student-shell .lt-study-panel{display:grid;gap:14px;margin:12px 0;min-width:0}
+.student-shell .lt-study-panel h2,.student-shell .lt-study-panel h3,.student-shell .lt-study-panel p{margin:0}
+.student-shell .lt-study-panel p,.student-shell .lt-study-row p{line-height:1.6;overflow-wrap:anywhere}
+.student-shell .lt-study-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.student-shell .lt-study-columns>div{display:grid;align-content:start;gap:12px}
+.student-shell .lt-study-row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid #465366;padding:10px 0}
+.student-shell .lt-study-row>div{min-width:0;flex:1}
+.student-shell .lt-study-row p{margin:4px 0 0;font-size:14px}
+.student-shell .lt-study-bars{display:grid;gap:10px}
+.student-shell .lt-study-bars>div{display:grid;grid-template-columns:minmax(85px,1fr) 2fr auto;align-items:center;gap:12px}
+.student-shell .lt-study-bars meter{width:100%;accent-color:#82d9e5}
+.student-shell .lt-study-table{overflow:auto;max-width:100%;margin-top:12px}
+.student-shell .lt-study-table table{border-collapse:collapse;width:100%;min-width:450px}
+.student-shell .lt-study-table :is(th,td){padding:10px;text-align:left;border-bottom:1px solid #465366;color:inherit}
+.student-shell .lt-study-panel select{display:block;max-width:100%;margin-top:7px;padding:9px 12px;color:#e9eef7;background:#202a3b;border:1px solid #53647b;border-radius:8px}
+.student-shell .lt-study-panel .student-button{justify-self:start}
+.student-shell :is(button,a,input,select,textarea,summary):focus-visible{outline:2px solid #97e3f2;outline-offset:3px}
+.student-shell .course-bands{grid-template-columns:repeat(4,minmax(0,1fr))}
+.student-shell .test-tabs{flex-wrap:wrap;justify-content:flex-start;gap:4px}
+.student-shell .test-tabs button{white-space:normal}
+.student-shell .lt-study-panel details summary{cursor:pointer;line-height:1.5}
+@media(max-width:700px){.student-shell .lt-study-columns{grid-template-columns:1fr}.student-shell .course-bands{grid-template-columns:repeat(2,minmax(0,1fr))}.student-shell .lt-study-panel{padding:14px}.student-shell .test-tabs{gap:4px}.student-shell .test-tabs button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.student-shell *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

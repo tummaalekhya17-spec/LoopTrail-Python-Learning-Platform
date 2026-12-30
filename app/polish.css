@@ -1,0 +1,119 @@
+/* Interactive polish, accessible motion and alternate appearances. */
+:root{--polish-border:#e1b1ef;--polish-gold:#ffd294;--polish-surface:#382646;--polish-text:#fff0fc}
+html[data-theme="dark"]{--polish-border:#a4afdc;--polish-gold:#f4ca87;--polish-surface:#222838;--polish-text:#eff1fa;color-scheme:dark}
+html[data-theme="light"]{--polish-border:#8d66ad;--polish-gold:#9d661b;--polish-surface:#f6effb;--polish-text:#2d1b3d;color-scheme:light}
+.appearance-control{display:inline-flex;align-items:center;gap:6px;padding:0 8px;background:color-mix(in srgb,var(--polish-surface) 78%,transparent);border:1px solid color-mix(in srgb,var(--polish-border) 47%,transparent);border-radius:10px;color:var(--polish-text);min-height:36px;flex-shrink:0;position:relative}
+.appearance-control select{appearance:none;-webkit-appearance:none;border:0;background:transparent!important;color:inherit!important;padding:8px 20px 8px 0;font:inherit;font-weight:600;font-size:13px;cursor:pointer;min-width:0;outline-offset:4px}
+.appearance-control select option{background:var(--polish-surface);color:var(--polish-text)}
+.appearance-control>svg:last-child{position:absolute;right:7px;pointer-events:none}
+.lt-nav-tools{display:flex;align-items:center;gap:10px}
+.student-shell .sidebar-collapse{margin-top:0;width:100%;display:flex;gap:8px;min-height:36px;border-radius:9px}
+.sidebar-top-toggle{display:flex;align-items:center;justify-content:center;padding:5px;cursor:pointer;border:0;background:none;color:var(--polish-text);border-radius:6px;min-width:30px;min-height:30px}
+.sidebar-top-toggle:hover{background:color-mix(in srgb,var(--polish-border) 18%,transparent)}
+.focus-control{min-height:36px!important;padding:7px 11px!important;white-space:nowrap}
+.student-shell.student-collapsed{grid-template-columns:72px minmax(0,1fr)}
+.student-shell.student-collapsed .student-sidebar{padding:19px 9px;gap:17px}
+.student-shell.student-collapsed .student-brand{padding:4px;justify-content:center}
+.student-shell.student-collapsed .student-profile{padding:8px;justify-content:center}
+.student-shell.student-collapsed .student-sidebar nav a,.student-shell.student-collapsed .student-account,.student-shell.student-collapsed .sidebar-collapse{justify-content:center;padding:10px 5px}
+.student-shell.student-collapsed .student-brand span,.student-shell.student-collapsed .student-profile>div,.student-shell.student-collapsed .student-sidebar nav a>span,.student-shell.student-collapsed .student-account>span,.student-shell.student-collapsed .sidebar-collapse>span{display:none}
+.student-shell.student-collapsed .student-content::before,.student-shell.student-collapsed .student-content::after{left:72px}
+.student-shell.student-focus{display:block!important;min-height:100svh;width:100%;overflow:auto}
+.student-shell.student-focus:fullscreen{height:100%;background:#181024}
+.student-shell.student-focus .student-sidebar,.student-shell.student-focus .student-menu,.student-shell.student-focus .student-overlay{display:none!important}
+.student-shell.student-focus .student-content::before,.student-shell.student-focus .student-content::after{display:none!important}
+.student-shell.student-focus .student-content{background:var(--surface2);min-height:100svh}
+.student-shell.student-focus .student-main,.student-shell.student-focus .focused-main{width:min(1540px,calc(100% - 36px));max-width:1540px;margin:auto;padding-top:16px}
+.student-shell.student-focus .coding-assessment .student-heading,.student-shell.student-focus .coding-assessment .test-tabs{display:none}
+.student-shell.student-focus .test-workspace,.student-shell.student-focus .new-code-workspace,.student-shell.student-focus .practiceGrid{grid-template-columns:minmax(240px, .85fr) minmax(350px,1.15fr)}
+.student-shell.student-focus .test-editor textarea,.student-shell.student-focus .learn-editor textarea,.student-shell.student-focus .workspace textarea{height:clamp(220px,44vh,540px);max-height:none}
+.student-shell.student-focus .test-console pre,.student-shell.student-focus .code-console pre,.student-shell.student-focus .practice-console pre{max-height:17vh}
+.student-shell.student-focus .test-toolbar{margin-top:5px}
+.student-shell.student-focus :is(.lt-tilting,.lt-scroll-visible,.lt-scroll-pending){transform:none!important;animation:none!important;opacity:1!important}
+html:has(.student-focus) .global-cursor-light{display:none}
+@media(max-width:900px){.student-shell .student-top{gap:6px}.student-shell .student-top>div{gap:6px}.student-shell .student-top .student-status{display:none}.appearance-control>svg:first-child{display:none}}
+@media(max-width:700px){
+ .student-shell.student-collapsed{display:block}
+ .student-shell.student-collapsed .student-content::before,.student-shell.student-collapsed .student-content::after{left:0}
+ .student-shell.student-collapsed .student-sidebar{padding:18px 12px;gap:17px}
+ .student-shell.student-collapsed .student-brand,.student-shell.student-collapsed .student-profile,.student-shell.student-collapsed .student-sidebar nav a,.student-shell.student-collapsed .student-account{justify-content:flex-start}
+ .student-shell.student-collapsed .student-brand span,.student-shell.student-collapsed .student-profile>div,.student-shell.student-collapsed .student-sidebar nav a>span,.student-shell.student-collapsed .student-account>span{display:block}
+ .student-shell .sidebar-collapse,.student-shell .sidebar-top-toggle{display:none}
+ .student-shell.student-focus .test-workspace,.student-shell.student-focus .new-code-workspace,.student-shell.student-focus .practiceGrid{grid-template-columns:1fr}
+ .student-shell.student-focus .student-main,.student-shell.student-focus .focused-main{width:calc(100% - 20px)}
+ .focus-control span{font-size:12px}
+ .appearance-control{padding:0 4px}
+ .appearance-control select{font-size:12px;padding-right:17px}
+ .lt-nav-tools{gap:6px}
+ .lt-home .lt-nav-tools .lt-navcta{display:none}
+}
+/* Same-origin page navigation transitions where supported; normal navigation
+   remains fully functional in other browsers. */
+@view-transition{navigation:auto}
+@keyframes lt-page-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.student-shell .student-content>main,.student-shell .student-content>.learn-shell,.lt-home .lt-shell{animation:lt-page-in .35s ease-out}
+::view-transition-old(root){animation:lt-page-out .18s ease both}
+::view-transition-new(root){animation:lt-page-in .24s ease both}
+@keyframes lt-page-out{to{opacity:0}}
+/* Hover depth and a moving border; no motion on touch or during coding focus. */
+@property --polish-angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes lt-border-spin{to{--polish-angle:360deg}}
+:is(.test-topic,.test-level,.practice-topic,.dash-choice,.dash-primary,.lt-method article,.ds-module,.course-module,.lt-node){
+ position:relative;transform-style:preserve-3d;transition:transform .18s ease-out,box-shadow .24s,border-color .24s;
+}
+:is(.test-topic,.test-level,.practice-topic,.dash-choice,.dash-primary,.lt-method article,.ds-module,.course-module)::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;opacity:0;z-index:1;
+ background:conic-gradient(from var(--polish-angle),transparent 0deg,var(--polish-border) 65deg,var(--polish-gold) 125deg,transparent 190deg,var(--polish-border) 260deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;
+ transition:opacity .25s;
+}
+@media(hover:hover) and (pointer:fine){
+ .student-shell .lt-tilting,.lt-home .lt-tilting{transform:perspective(1000px) translateY(-2px) rotateX(var(--lt-rx,0deg)) rotateY(var(--lt-ry,0deg))!important;box-shadow:0 12px 30px color-mix(in srgb,var(--polish-border) 21%,transparent)}
+ :is(.test-topic,.test-level,.practice-topic,.dash-choice,.dash-primary,.lt-method article,.ds-module,.course-module):hover::after{opacity:.9;animation:lt-border-spin 2.8s linear infinite}
+}
+.lt-scroll-pending{opacity:.62;transform:translateY(13px)}
+.lt-scroll-visible{animation:lt-scroll-enter .56s cubic-bezier(.2,.7,.25,1)}
+@keyframes lt-scroll-enter{from{opacity:.62;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.lt-answer-success{position:relative;animation:lt-answer-celebration 1.25s ease-out both;border-color:var(--polish-gold)!important}
+.lt-answer-success::after{content:"";position:absolute;inset:-2px;border:1px solid var(--polish-gold);border-radius:inherit;pointer-events:none;animation:lt-answer-ring 1.1s ease-out both}
+@keyframes lt-answer-celebration{0%{box-shadow:0 0 0 color-mix(in srgb,var(--polish-gold) 0%,transparent)}26%{box-shadow:0 0 30px color-mix(in srgb,var(--polish-gold) 70%,transparent),inset 0 0 15px color-mix(in srgb,var(--polish-gold) 18%,transparent)}100%{box-shadow:0 0 9px color-mix(in srgb,var(--polish-gold) 28%,transparent)}}
+@keyframes lt-answer-ring{from{opacity:.85;transform:scale(1)}to{opacity:0;transform:scale(1.025)}}
+/* Deliberately different theme backgrounds. Cinematic retains the landscape. */
+html[data-theme="light"] .student-shell.student-shell{background:#f7f3fb}
+html[data-theme="dark"] .student-shell.student-shell{background:#111522}
+html[data-theme="light"] .student-shell .student-content::before{background:radial-gradient(ellipse at 85% 0%,#e9d8f8,transparent 55%),radial-gradient(ellipse at 92% 95%,#f8e5c9,transparent 50%),#f8f4fb;box-shadow:none}
+html[data-theme="dark"] .student-shell .student-content::before{background:radial-gradient(ellipse at 95% 12%,#2a2e44,transparent 50%),#111522;box-shadow:none}
+html[data-theme="light"] .student-shell .student-content::after,html[data-theme="dark"] .student-shell .student-content::after{display:none}
+html[data-theme="light"] .student-shell :is(.student-top,.student-sidebar){background:linear-gradient(150deg,#fdfaff,#eee6f8);color:#231c34;border-color:#d5c3e6;box-shadow:none}
+html[data-theme="dark"] .student-shell :is(.student-top,.student-sidebar){background:linear-gradient(150deg,#1e2332,#171c2a);border-color:#3b435a}
+html[data-theme="light"] .student-shell .student-sidebar nav a[aria-current]{background:linear-gradient(90deg,#e2c9f4,#f6e2c4);color:#41264f;border-color:#c29bdf}
+html[data-theme="dark"] .student-shell .student-sidebar nav a[aria-current]{background:linear-gradient(90deg,#3a405b,#3a3547);color:#eff0ff;border-color:#676e92}
+html[data-theme="light"] .student-shell :is(.student-card,.ds-panel,.focused-card,.course-module,.panel,.test-topic){background:linear-gradient(145deg,#fff,#f3ebfa);border-color:#d4c0e4;box-shadow:0 6px 25px #58406c12}
+html[data-theme="dark"] .student-shell :is(.student-card,.ds-panel,.focused-card,.course-module,.panel,.test-topic){background:linear-gradient(145deg,#252b3e,#1b2030);border-color:#3d465d;box-shadow:0 8px 25px #080d1840}
+html[data-theme="light"] .student-shell .test-topic:hover{background:#efe2fa;border-color:#a877cf}
+html[data-theme="dark"] .student-shell .test-topic:hover{background:#343b51;border-color:#ad9cc6}
+html[data-theme="light"] .student-shell :is(.student-heading p,.student-muted){color:#514263}
+html[data-theme="light"] .student-shell :is(.student-heading h1,.course-title h1,.focused-heading h1){text-shadow:none;color:#231c34}
+html[data-theme="light"] .student-shell :is(input,select,textarea){color-scheme:light}
+html[data-theme="light"] .student-shell :is(.test-editor,.code-side,.workspace){background:#f5f0fa}
+html[data-theme="dark"] .student-shell :is(.test-editor,.code-side,.workspace){background:#1b2030}
+html[data-theme="light"] .lt-home.lt-home{background:#f7f3fb;color:#2e223e;--sub:#554660}
+html[data-theme="light"] .lt-home .lt-aurora{background:radial-gradient(ellipse at 75% 25%,#eddbf8,transparent 55%),#f7f3fb}
+html[data-theme="dark"] .lt-home .lt-aurora{background:radial-gradient(ellipse at 75% 25%,#292f45,transparent 55%),#101521}
+html[data-theme="light"] .lt-home .lt-hero::before{background:linear-gradient(90deg,#faf5fdf5,#f8edfce0 42%,#f6e8f28a),url('/cinematic-hero.webp') 72% center/cover}
+html[data-theme="dark"] .lt-home .lt-hero::before{background:linear-gradient(90deg,#0f1421f5,#171a2a99 60%,#19233455),url('/cinematic-hero.webp') 72% center/cover}
+html[data-theme="light"] .lt-home .lt-hero h1{text-shadow:none}
+html[data-theme="light"] .lt-home .lt-hero h1 span,html[data-theme="light"] .lt-home .lt-section h2 span{background:linear-gradient(110deg,#714299,#aa6425);background-clip:text;-webkit-text-fill-color:transparent}
+html[data-theme="light"] .lt-home .lt-logo{color:#332841!important}
+html[data-theme="light"] .lt-home .lt-final{background:linear-gradient(90deg,#fff3fa,#f2e4fa)}
+html[data-theme="light"] .global-cursor-light{opacity:.65;mix-blend-mode:normal}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important}
+ .lt-scroll-pending,.lt-scroll-visible,.lt-tilting,.lt-answer-success,.student-shell .student-content>main,.student-shell .student-content>.learn-shell,.lt-home .lt-shell{animation:none!important;transform:none!important;opacity:1!important}
+ .lt-answer-success::after,:is(.test-topic,.test-level,.practice-topic,.dash-choice,.dash-primary,.lt-method article,.ds-module,.course-module)::after{animation:none!important}
+ ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+}
+
+@media(max-width:460px){.student-shell .student-top>div:first-child>span{max-width:100px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.student-shell .focus-control span{display:none}.student-shell .focus-control{padding:7px!important}.student-shell .appearance-control select{max-width:98px}.student-shell .student-top{padding:0 10px}}
