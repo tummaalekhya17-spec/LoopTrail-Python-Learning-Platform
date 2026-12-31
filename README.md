@@ -2,7 +2,7 @@
 
 An interactive, full-stack Python education platform for engineering students and fresh graduates. Learn concepts, run Python in the browser, practise one question at a time, revise mistakes and prepare for technical interviews.
 
-**Live demo:** [Open LoopTrail](https://looptrail-python-practice.mysticpixie4096.chatgpt.site)
+
 
 ![LoopTrail visual identity](public/cinematic-hero.webp)
 
