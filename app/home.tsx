@@ -12,5 +12,11 @@ export default function Home({signedIn,hasPlan,explore=false}:{signedIn:boolean;
  <section className="studio-stats" aria-label="Course overview"><div><strong>30</strong><span>Curriculum parts</span></div><div><strong>{lessons.length}</strong><span>Available lessons</span></div><div><strong>3</strong><span>Practice difficulties</span></div><div><strong>Python 3</strong><span>Browser runtime</span></div></section>
  <section className="studio-home-section" id="learning"><div><h2>What you'll learn</h2><p>From programming fundamentals to professional Python skills.</p></div><div className="studio-path static-offerings">{[[BookOpen,"Foundations","Syntax, logic, inputs and control flow"],[Code2,"Core Python","Functions, collections, files and objects"],[GraduationCap,"Engineering skills","Algorithms, testing, APIs and projects"]].map(([Icon,t,d])=>{const I=Icon as typeof BookOpen;return <article key={String(t)}><I size={29}/><h3>{String(t)}</h3><p>{String(d)}</p></article>})}</div></section>
  <section className="studio-home-section" id="method"><h2>How you learn</h2><div className="studio-path static-offerings">{[[BookOpen,"Understand","Detailed lessons and worked examples."],[Terminal,"Practice","Write, run and check real Python code."],[BarChart3,"Test and revise","Quizzes, coding tests and progress review."],[MessageCircle,"Ask doubts","Ask course-based doubts and check your code with the free Smart Tutor. Voice dictation where supported."]].map(([Icon,t,d])=>{const I=Icon as typeof BookOpen;return <article key={String(t)}><I size={28}/><h3>{String(t)}</h3><p>{String(d)}</p></article>})}</div></section>
- <footer className="studio-home-footer"><span>LoopTrail · Your independent Python journey</span><a href="/guest">Explore lessons</a></footer></main></div></>
+ <footer className="studio-home-footer">
+  <span>LoopTrail · Your independent Python journey</span>
+  <div style={{display:"flex",gap:"20px",flexWrap:"wrap"}}>
+    <a href="/privacy.html">Privacy Policy</a>
+    <a href="/guest">Explore lessons</a>
+  </div>
+</footer></main></div></>
 }
