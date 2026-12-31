@@ -22,8 +22,8 @@ const localBindingConfig = {
     ? [
         {
           binding: d1,
-          database_name: "site-creator-d1",
-          database_id: SITE_CREATOR_PLACEHOLDER_DATABASE_ID,
+          database_name: "looptrail-db",
+database_id: "985ba7ce-35c9-4c8e-bbdf-2efea0b98958",
         },
       ]
     : [],
