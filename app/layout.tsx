@@ -22,9 +22,12 @@ import "./study-refinement.css";
 import ExperienceEffects from "./experience-effects";
 import CursorLight from "./cursor-light";
 export const metadata = {
- title:"LoopTrail · Master Python, master the logic",
- description:"Continue your Python learning path, one question at a time.",
- icons:{icon:"/favicon.svg"}
+  title: "LoopTrail · Master Python, master the logic",
+  description: "Continue your Python learning path, one question at a time.",
+  icons: { icon: "/favicon.svg" },
+  verification: {
+    google: "SGnBD2Z1fjwnB3EAjz_m31yY0_niAeWYKKOFn77Gz-M"
+  }
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
  return <html lang="en"><body>{children}<CursorLight/><ExperienceEffects/></body></html>
