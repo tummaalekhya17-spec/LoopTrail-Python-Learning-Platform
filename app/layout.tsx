@@ -29,6 +29,34 @@ export const metadata = {
     google: "SGnBD2Z1fjwnB3EAjz_m31yY0_niAeWYKKOFn77Gz-M"
   }
 };
-export default function RootLayout({children}:{children:React.ReactNode}){
- return <html lang="en"><body>{children}<CursorLight/><ExperienceEffects/></body></html>
+import Script from "next/script";
+
+export default function RootLayout({
+  children
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en">
+      <body>
+        {children}
+        <CursorLight />
+        <ExperienceEffects />
+
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-KQ3JQE6YK5"
+          strategy="afterInteractive"
+        />
+
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-KQ3JQE6YK5');
+          `}
+        </Script>
+      </body>
+    </html>
+  );
 }
